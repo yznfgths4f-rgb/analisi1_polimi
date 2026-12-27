@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Analisi I PoliMi — Piano Seconda Prova (13 Gen 2027)</title>
+  <meta name="description" content="Piano di studio interattivo per la Seconda Prova di Analisi Matematica 1 al Politecnico di Milano (Prof. Cipriani, 13 gennaio 2027). Salvataggio locale sicuro + Sync cloud via GitHub Gist." />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Analisi I" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23ffffff' text-anchor='middle'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            polimi: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .katex { font-size: 1.02em; }
+    .katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    .glass-card {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+    input[type="checkbox"].task-check {
+      accent-color: #1d4ed8;
+    }
+    .dark input[type="checkbox"].task-check {
+      accent-color: #60a5fa;
+    }
+  </style>
+</head>
+<body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- CRITICAL STORAGE WARNING BANNER (shown only if localStorage blocked or iframe sandbox detected) -->
+  <div id="storage-warning-banner" class="hidden bg-rose-600 text-white text-xs sm:text-sm px-4 py-2.5 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="font-bold shrink-0">⚠️ ATTENZIONE:</span>
+        <span id="storage-warning-text">Il salvataggio automatico del browser non è disponibile o sei in una finestra di anteprima temporanea. I progressi potrebbero perdersi chiudendo la scheda!</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openSyncModal('github')" class="bg-white text-rose-700 hover:bg-rose-50 font-semibold px-3 py-1 rounded-md text-xs transition">Guida GitHub / Sync</button>
+        <button onclick="exportJsonBackup()" class="bg-rose-800 hover:bg-rose-900 text-white font-semibold px-3 py-1 rounded-md text-xs transition">Esporta JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 glass-card border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-polimi-800 dark:bg-polimi-600 text-white flex items-center justify-center shadow-sm font-serif text-2xl select-none">∫</div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight flex items-center gap-2">
+              Analisi I · Seconda Prova
+              <span class="hidden sm:inline-block text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-polimi-100 text-polimi-800 dark:bg-polimi-900/60 dark:text-polimi-200">PoliMi · Cipriani</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Esame: <strong class="text-slate-700 dark:text-slate-200">mer 13 gennaio 2027</strong> · Cap max: <strong class="font-mono">3h 30m/giorno</strong></p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Save Status Pill -->
+          <button id="sync-status-btn" onclick="openSyncModal()" title="Apri salvataggio, backup e sync GitHub"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300 hover:brightness-95">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="sync-status-label" class="hidden sm:inline">Salvato</span>
+            <span id="sync-status-short" class="sm:hidden">Sync</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" onclick="toggleTheme()" title="Cambia tema chiaro/scuro"
+            class="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition text-sm">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+        <div class="rounded-lg bg-slate-100/80 dark:bg-slate-800/70 px-3 py-2 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">All'esame</span>
+          <span id="kpi-countdown" class="font-mono font-bold text-sm text-polimi-800 dark:text-polimi-300">-- gg</span>
+        </div>
+        <div class="rounded-lg bg-slate-100/80 dark:bg-slate-800/70 px-3 py-2 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Attività fatte</span>
+          <span id="kpi-tasks" class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">0%</span>
+        </div>
+        <div class="rounded-lg bg-slate-100/80 dark:bg-slate-800/70 px-3 py-2 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Teoria pronta</span>
+          <span id="kpi-proofs" class="font-mono font-bold text-sm text-purple-700 dark:text-purple-300">0/17</span>
+        </div>
+        <div class="rounded-lg bg-slate-100/80 dark:bg-slate-800/70 px-3 py-2 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Ore registrate</span>
+          <span id="kpi-hours" class="font-mono font-bold text-sm text-amber-700 dark:text-amber-300">0.0 h</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="Sezioni">
+        <button data-tab="programma" onclick="switchTab('programma')" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          📋 Programma
+        </button>
+        <button data-tab="calendario" onclick="switchTab('calendario')" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          📅 Calendario
+        </button>
+        <button data-tab="dimostrazioni" onclick="switchTab('dimostrazioni')" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          📚 Dimostrazioni
+        </button>
+        <button data-tab="timer" onclick="switchTab('timer')" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          ⏱️ Timer
+        </button>
+        <button data-tab="esami" onclick="switchTab('esami')" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          🎯 Esami & Formule
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 py-5 pb-16">
+
+    <!-- ONBOARDING / QUICK CATCHUP BANNER (dismissible) -->
+    <div id="catchup-banner" class="hidden mb-5 rounded-xl border border-polimi-200 dark:border-polimi-800 bg-polimi-50 dark:bg-polimi-950/40 p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-polimi-900 dark:text-polimi-100">👋 Riallinea il piano a oggi (Domenica 27 dicembre)</h2>
+          <p class="text-xs text-slate-700 dark:text-slate-300 mt-1">
+            Le dimostrazioni <strong>15–19, 21 e 22a</strong> sono già segnate come <em>Riscritte</em> dal tuo screenshot.
+            Nei tuoi appunti risultano sessioni su <strong>24/12</strong> (derivate base, 20 e 22b) e <strong>26/12</strong> (valori assoluti, 23 e 24): vuoi segnarli già come completati?
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="markCatchupDone()" class="px-3 py-1.5 rounded-lg bg-polimi-800 hover:bg-polimi-700 text-white text-xs font-semibold transition">Segna 24/12 e 26/12 fatti</button>
+          <button onclick="dismissCatchupBanner()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition">Li spunto a mano</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: PROGRAMMA GIORNO PER GIORNO -->
+    <section id="tab-programma" class="tab-panel space-y-4">
+      <!-- Phase Filter + Jump Today -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="phase-filters">
+          <button data-phase="all" onclick="setPhaseFilter('all')" class="phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Tutti</button>
+          <button data-phase="1" onclick="setPhaseFilter('1')" class="phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Fase 1 · Derivate</button>
+          <button data-phase="2" onclick="setPhaseFilter('2')" class="phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Fase 2 · Taylor & Integrali</button>
+          <button data-phase="3" onclick="setPhaseFilter('3')" class="phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Fase 3 · Serie</button>
+          <button data-phase="4" onclick="setPhaseFilter('4')" class="phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Fase 4 · Simulazioni</button>
+        </div>
+        <button onclick="jumpToToday()" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 hover:brightness-95 transition">
+          📍 Vai a Oggi
+        </button>
+      </div>
+
+      <!-- Horizontal Day Selector Strip -->
+      <div id="day-strip" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Selected Day Detail Card -->
+      <div id="day-detail-container"></div>
+    </section>
+
+    <!-- TAB 2: CALENDARIO PANORAMICO -->
+    <section id="tab-calendario" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold">Calendario Panoramico</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Clicca qualsiasi giorno di studio per aprire subito la scheda dettagliata.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Completato</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> In corso / Oggi</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 dark:bg-slate-600 inline-block"></span> Riposo</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block"></span> Esame</span>
+        </div>
+      </div>
+      <div id="calendar-grid-container" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-sm overflow-x-auto"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-slate-500 dark:text-slate-400 font-medium">Giorni di studio totali</div>
+          <div class="text-2xl font-extrabold font-mono mt-1">16 <span class="text-xs font-normal text-slate-500">(4 riposo)</span></div>
+          <div class="text-slate-500 mt-1">Pause fisse: 25/12, 30/12, 31/12, 01/01</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-slate-500 dark:text-slate-400 font-medium">Budget orario pianificato</div>
+          <div id="cal-budget-eff" class="text-2xl font-extrabold font-mono mt-1">-- <span class="text-xs font-normal text-slate-500">netti</span></div>
+          <div id="cal-budget-table" class="text-slate-500 mt-1">-- al tavolo (pause incluse)</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-slate-500 dark:text-slate-400 font-medium">Giorni completati al 100%</div>
+          <div id="cal-done-days" class="text-2xl font-extrabold font-mono mt-1 text-emerald-600 dark:text-emerald-400">0 / 16</div>
+          <div class="text-slate-500 mt-1">Progresso globale sul programma</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DIMOSTRAZIONI & TEORIA -->
+    <section id="tab-dimostrazioni" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Dimostrazioni 15–28 + Extra d'Esame</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Allineato al tuo screenshot: <span class="text-emerald-600 dark:text-emerald-400 font-semibold">verde = già riscritta</span>,
+              <span class="text-purple-600 dark:text-purple-400 font-semibold">viola = da riscrivere</span>.
+              Clicca sul badge stato per avanzare fino a <strong>A memoria ✓</strong>.
+            </p>
+          </div>
+          <div id="proofs-summary-badges" class="flex flex-wrap gap-1.5 text-[11px] font-mono font-semibold"></div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-3 flex" id="proofs-progress-bar"></div>
+        <div class="flex flex-wrap items-center gap-1.5 mt-3" id="proof-filters">
+          <button data-pf="all" onclick="setProofFilter('all')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">Tutte (17)</button>
+          <button data-pf="priority" onclick="setProofFilter('priority')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">⭐ Priorità esame</button>
+          <button data-pf="to_rewrite" onclick="setProofFilter('to_rewrite')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">🟣 Da riscrivere</button>
+          <button data-pf="check" onclick="setProofFilter('check')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">🟡 Da verificare</button>
+          <button data-pf="rewritten" onclick="setProofFilter('rewritten')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">🔵 Riscritte</button>
+          <button data-pf="memorized" onclick="setProofFilter('memorized')" class="pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition">🟢 A memoria</button>
+        </div>
+      </div>
+
+      <div id="proofs-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 4: TIMER SEDUTA TIPO -->
+    <section id="tab-timer" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Timer Card -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col items-center">
+          <div class="flex flex-wrap justify-center gap-1.5 mb-5" id="timer-presets"></div>
+
+          <!-- Active Phase Label -->
+          <div id="timer-phase-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 bg-polimi-100 text-polimi-800 dark:bg-polimi-900/50 dark:text-polimi-200">
+            Blocco 1 · Pratica
+          </div>
+
+          <!-- Circular SVG Display -->
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="98" stroke="currentColor" stroke-width="10" fill="none" class="text-slate-200 dark:text-slate-800" />
+              <circle id="timer-ring" cx="110" cy="110" r="98" stroke="currentColor" stroke-width="10" fill="none" stroke-linecap="round"
+                class="text-polimi-700 dark:text-polimi-400 transition-all duration-300"
+                stroke-dasharray="615.75" stroke-dashoffset="0" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div id="timer-display" class="font-mono font-extrabold text-4xl sm:text-5xl tracking-tight">70:00</div>
+              <div id="timer-sublabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Seduta Tipo · 3h 30m</div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+            <button id="timer-start-btn" onclick="toggleTimer()" class="px-6 py-2.5 rounded-xl bg-polimi-800 hover:bg-polimi-700 text-white font-bold text-sm shadow transition">
+              ▶ Avvia
+            </button>
+            <button onclick="resetTimerBlock()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-sm transition">
+              ↺ Reset
+            </button>
+            <button onclick="nextTimerBlock()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-sm transition">
+              ⏭ Prossimo
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-4 text-xs text-slate-500 dark:text-slate-400">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="timer-sound-toggle" type="checkbox" class="task-check" checked onchange="state.settings.soundEnabled=this.checked;saveState();" />
+              Suoneria a fine blocco
+            </label>
+            <button onclick="requestNotifPermission()" class="underline hover:text-slate-800 dark:hover:text-slate-200">Attiva notifiche browser</button>
+          </div>
+        </div>
+
+        <!-- Sequence & Study Log -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-4">
+          <div>
+            <h3 class="text-sm font-bold mb-2">Sequenza blocchi</h3>
+            <div id="timer-blocks-list" class="space-y-1.5"></div>
+          </div>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-4">
+            <h3 class="text-sm font-bold mb-2">Registra tempo manualmente</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">Hai studiato senza timer? Aggiungi minuti al giorno selezionato (<strong id="log-target-day">27/12</strong>).</p>
+            <div class="flex items-center gap-2">
+              <input id="manual-minutes-input" type="number" min="5" max="240" step="5" value="30"
+                class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm" />
+              <span class="text-xs text-slate-500">min</span>
+              <button onclick="addManualMinutes()" class="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Aggiungi</button>
+            </div>
+            <div id="study-log-summary" class="mt-3 text-xs text-slate-600 dark:text-slate-300 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ESAMI, FORMULE & ERRORI -->
+    <section id="tab-esami" class="tab-panel hidden space-y-5">
+      <!-- Exams Tracker -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Archivio Temi d'Esame (2023–2026)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Seconda prova · Prof. Cipriani. Attenzione alle soglie minime separate (nel 2024: quiz 2/5, esercizi 3.5/7, teoria 2/4).</p>
+          </div>
+        </div>
+        <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Formulario McLaurin & Notevoli -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <h2 class="text-lg font-bold">Formulario Rapido · Taylor–Peano & McLaurin ($x \to 0$)</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          Formula generale: $f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o\big((x - x_0)^n\big)$
+        </p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-left text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-3">Funzione</th>
+                <th class="py-2 px-3">Sviluppo esteso</th>
+                <th class="py-2 pl-3">Nota</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td class="py-2 pr-3 font-semibold">$e^x$</td><td class="py-2 px-3">$1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + o(x^4)$</td><td class="py-2 pl-3 text-xs text-amber-700 dark:text-amber-300">Con $k!$</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\sin x$</td><td class="py-2 px-3">$x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^6)$</td><td class="py-2 pl-3 text-xs text-amber-700 dark:text-amber-300">Dispari, con $k!$</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\cos x$</td><td class="py-2 px-3">$1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^5)$</td><td class="py-2 pl-3 text-xs text-amber-700 dark:text-amber-300">Pari, con $k!$</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\frac{1}{1-x}$</td><td class="py-2 px-3">$1 + x + x^2 + x^3 + \dots + x^n + o(x^n)$</td><td class="py-2 pl-3 text-xs text-slate-500">Geom. $|x|<1$</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\frac{1}{1+x}$</td><td class="py-2 px-3">$1 - x + x^2 - x^3 + \dots + (-1)^n x^n + o(x^n)$</td><td class="py-2 pl-3 text-xs text-slate-500">Alternata</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\ln(1+x)$</td><td class="py-2 px-3">$x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + o(x^4)$</td><td class="py-2 pl-3 text-xs text-rose-600 dark:text-rose-400 font-semibold">NO fattoriale!</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$(1+x)^\alpha$</td><td class="py-2 px-3">$1 + \alpha x + \frac{\alpha(\alpha-1)}{2}x^2 + \frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3 + o(x^3)$</td><td class="py-2 pl-3 text-xs text-amber-700 dark:text-amber-300">Con $k!$</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\arctan x$</td><td class="py-2 px-3">$x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + o(x^8)$</td><td class="py-2 pl-3 text-xs text-rose-600 dark:text-rose-400 font-semibold">NO fattoriale!</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">$\tan x$</td><td class="py-2 px-3">$x + \frac{x^3}{3} + \frac{2}{15}x^5 + \frac{17}{315}x^7 + o(x^8)$</td><td class="py-2 pl-3 text-xs text-rose-600 dark:text-rose-400 font-semibold">Coeff. $1/3$, non $1/6$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold mb-1">Serie & Somme Notevoli</div>
+            <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+              <li>• Geometrica ($|q|<1$): $\sum_{n=0}^\infty q^n = \frac{1}{1-q}$, $\sum_{n=1}^\infty q^n = \frac{q}{1-q}$</li>
+              <li>• Esponenziale: $\sum_{n=0}^\infty \frac{x^n}{n!} = e^x$ (occhio se parte da $n=1$!)</li>
+              <li>• Armonica gen.: $\sum \frac{1}{n^\alpha}$ conv. $\iff \alpha > 1$</li>
+              <li>• Armonica log.: $\sum \frac{1}{n^\alpha (\log n)^\beta}$ conv. $\iff \alpha>1$ o ($\alpha=1 \land \beta>1$)</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold mb-1">Integrali Impropri Notevoli</div>
+            <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+              <li>• $\int_1^{+\infty} \frac{1}{x^\alpha}\,dx$ conv. $\iff \alpha > 1$</li>
+              <li>• $\int_0^1 \frac{1}{x^\alpha}\,dx$ conv. $\iff \alpha < 1$</li>
+              <li>• $\int_a^{b} \frac{1}{(b-x)^\alpha}\,dx$ conv. $\iff \alpha < 1$</li>
+              <li>• <strong>Doppio estremo:</strong> spezza sempre in un punto interno $c\in(a,b)$!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti-Error Checklist -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold">Lista Anti-Errori Personale</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Spunta gli errori man mano che li ripassi prima del 13 gennaio.</p>
+          </div>
+        </div>
+        <div class="flex gap-2 mb-3">
+          <input id="new-error-input" type="text" placeholder="Aggiungi un errore da non rifare (es. dimentico +1 in serie da n=0)..."
+            onkeydown="if(event.key==='Enter')addCustomError()"
+            class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm" />
+          <button onclick="addCustomError()" class="px-4 py-2 rounded-lg bg-polimi-800 hover:bg-polimi-700 text-white text-xs sm:text-sm font-semibold shrink-0 transition">+ Aggiungi</button>
+        </div>
+        <div id="errors-list" class="space-y-1.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SYNC & GITHUB MODAL -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">💾 Salvataggio, Backup & GitHub</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400" id="modal-env-diag">Verifica ambiente in corso...</p>
+        </div>
+        <button onclick="closeSyncModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex border-b border-slate-200 dark:border-slate-800 px-5 gap-4 text-xs font-semibold">
+        <button onclick="switchModalTab('gist')" data-mtab="gist" class="mtab-btn py-2.5 border-b-2 transition">☁️ Sync GitHub Gist</button>
+        <button onclick="switchModalTab('backup')" data-mtab="backup" class="mtab-btn py-2.5 border-b-2 transition">📦 Backup JSON / Codice</button>
+        <button onclick="switchModalTab('github')" data-mtab="github" class="mtab-btn py-2.5 border-b-2 transition">🚀 Pubblica su GitHub Pages</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+
+        <!-- Subtab: Gist Cloud Sync -->
+        <div id="mtab-gist" class="mtab-panel space-y-3">
+          <div class="rounded-xl bg-polimi-50 dark:bg-polimi-950/40 border border-polimi-200 dark:border-polimi-800 p-3 text-xs text-slate-700 dark:text-slate-300">
+            <strong>Cos'è?</strong> Salva automaticamente tutte le tue spunte, note, dimostrazioni ed errori dentro un <strong>Gist privato sul TUO account GitHub</strong>. Così puoi usare il sito sia da <strong>PC che da telefono</strong> con sincronizzazione reale, gratis e senza server esterni!
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">GitHub Personal Access Token (solo permesso <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">gist</code>)</label>
+              <input id="gist-token-input" type="password" autocomplete="off" placeholder="ghp_... oppure github_pat_..."
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-xs" />
+              <p class="text-[11px] text-slate-500 mt-1">Crealo su GitHub → <em>Settings → Developer settings → Personal access tokens → Tokens (classic)</em> spuntando <strong>solo "gist"</strong>. Il token resta salvato solo sul tuo browser.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Gist ID <span class="font-normal text-slate-400">(lascia vuoto sul primo dispositivo per crearne uno privato automatico)</span></label>
+              <input id="gist-id-input" type="text" placeholder="es. a1b2c3d4e5f6... (opzionale)"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-xs" />
+            </div>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="gist-autosync-toggle" type="checkbox" class="task-check" />
+              <span><strong>Auto-sync</strong> (salva su GitHub 2 secondi dopo ogni modifica e controlla all'apertura)</span>
+            </label>
+          </div>
+
+          <div id="gist-feedback" class="hidden rounded-lg p-2.5 text-xs"></div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="saveGistConfigAndPush()" class="px-4 py-2 rounded-lg bg-polimi-800 hover:bg-polimi-700 text-white font-semibold text-xs transition">☁️ Salva & Invia ora (Push)</button>
+            <button onclick="pullFromGist()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition">⬇ Carica da GitHub (Pull)</button>
+            <button onclick="disconnectGist()" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs transition">Scollega</button>
+          </div>
+          <div id="gist-share-box" class="hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 text-[11px]">
+            <div class="font-semibold mb-1">Per collegare anche il telefono:</div>
+            <div>Inserisci lo stesso Token e questo Gist ID: <code id="gist-id-display" class="font-mono font-bold select-all bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700"></code>, poi premi <strong>Carica da GitHub (Pull)</strong>.</div>
+          </div>
+        </div>
+
+        <!-- Subtab: Backup JSON / Code -->
+        <div id="mtab-backup" class="mtab-panel hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+              <div class="font-bold text-xs">Esporta file JSON</div>
+              <p class="text-[11px] text-slate-500">Scarica una copia completa dei progressi. Ultima esportazione: <strong id="last-export-label">mai</strong>.</p>
+              <button onclick="exportJsonBackup()" class="w-full px-3 py-2 rounded-lg bg-polimi-800 hover:bg-polimi-700 text-white text-xs font-semibold transition">⬇ Scarica Backup JSON</button>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+              <div class="font-bold text-xs">Importa file JSON</div>
+              <p class="text-[11px] text-slate-500">Ripristina da un file esportato in precedenza.</p>
+              <label class="block w-full text-center cursor-pointer px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                ⬆ Scegli file JSON
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+            <div class="font-bold text-xs">Copia / Incolla codice di backup (Base64)</div>
+            <p class="text-[11px] text-slate-500">Utile per trasferire i dati via chat/email senza scaricare file.</p>
+            <textarea id="backup-code-textarea" rows="3" placeholder="Premi 'Genera codice' oppure incolla qui un codice esistente..."
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-[11px]"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="generateBackupCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-xs font-semibold transition">📋 Genera & Copia</button>
+              <button onclick="restoreBackupCode()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">↺ Ripristina da codice</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs">
+              <strong class="text-rose-700 dark:text-rose-400">Reset completo</strong>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400">Riporta tutte le spunte, note e ore studiate ai valori iniziali (15–19, 21, 22a riscritte).</p>
+            </div>
+            <button onclick="confirmHardReset()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shrink-0 transition">Azzera dati</button>
+          </div>
+        </div>
+
+        <!-- Subtab: GitHub Pages Guide -->
+        <div id="mtab-github" class="mtab-panel hidden space-y-3 text-xs">
+          <p class="text-slate-600 dark:text-slate-300">
+            Perché prima si è cancellato tutto? Nelle <strong>finestre di preview/sandbox</strong> il browser isola o cambia l'indirizzo della pagina, azzerando <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">localStorage</code>. Su <strong>GitHub Pages</strong> hai un URL fisso HTTPS gratis per sempre!
+          </p>
+          <ol class="space-y-2 list-decimal list-inside text-slate-700 dark:text-slate-200">
+            <li>Vai su <strong>github.com</strong> (accedi o crea un account gratuito) e clicca <strong>New repository</strong> (es. <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">analisi1-polimi</code>, impostalo su <strong>Public</strong>).</li>
+            <li>Clicca <strong>Add file → Upload files</strong> e trascina <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">index.html</code> (e opzionalmente <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">.nojekyll</code> e <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">README.md</code>). Premi <strong>Commit changes</strong>.</li>
+            <li>Apri <strong>Settings → Pages</strong>: sotto <em>Build and deployment</em> scegli <strong>Deploy from a branch</strong> → <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">main</code> / <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">/ (root)</code> → <strong>Save</strong>.</li>
+            <li>Dopo ~1 minuto il sito è live su <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">https://tuonome.github.io/analisi1-polimi/</code>. Su telefono puoi fare <strong>Aggiungi a schermata Home</strong>!</li>
+          </ol>
+          <div class="rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 text-amber-900 dark:text-amber-200">
+            💡 <strong>Tip sicurezza:</strong> una volta online su GitHub Pages, apri la scheda <em>Sync GitHub Gist</em> qui sopra se vuoi sincronizzare automaticamente i progressi tra PC e telefono. <strong>Non caricare mai il tuo Token nel repository pubblico!</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & DATA
+    // =========================================================================
+    const STORAGE_KEY = 'analisi1_polimi_v2_state';
+    const GIST_CFG_KEY = 'analisi1_polimi_v2_gist_cfg';
+    const LEGACY_KEYS = ['analisi1_polimi_state', 'analisi1_study_plan', 'analisi1_state', 'studyPlanState'];
+    const EXAM_DATE = '2027-01-13';
+    const GIST_FILENAME = 'analisi1-polimi-piano-backup.json';
+
+    const DAYS = [
+      {
+        id: '2026-12-24', label: 'Gio 24/12', shortDate: '24/12', weekday: 'Gio', phase: 1,
+        type: 'light', loadText: '1h 40m / 1h 45m', tableMinutes: 105, effectiveMinutes: 100,
+        preset: 'light', title: 'Regole base derivate & controllo 20 / 22b',
+        focus: 'Avvio graduale: regole elementari, prodotto, quoziente e chiusura verifica 20/22b.',
+        timeline: [{ label: 'Pratica', min: 55, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 45, cat: 't' }],
+        tasks: [
+          { id: 'd24-p1', cat: 'pratica', min: 55, text: 'Ripasso regole base di derivazione (elementari, somma, prodotto, quoziente) su 8–10 esercizi guidati + retta tangente.' },
+          { id: 'd24-t1', cat: 'teoria', min: 30, text: 'Riscrittura **22b (Secondo TFC)** verificando la convenzione del Prof. Cipriani tra $F\'(x)=f(x)$ e Newton–Leibniz.' },
+          { id: 'd24-t2', cat: 'teoria', min: 15, text: 'Controllo della **20** (*Struttura integrale indefinito: differenza tra primitive*) — non evidenziata nello screenshot.' }
+        ]
+      },
+      { id: '2026-12-25', label: 'Ven 25/12', shortDate: '25/12', weekday: 'Ven', phase: 1, type: 'rest', loadText: 'Riposo', tableMinutes: 0, effectiveMinutes: 0, title: 'Natale — Pausa totale', tasks: [] },
+      {
+        id: '2026-12-26', label: 'Sab 26/12', shortDate: '26/12', weekday: 'Sab', phase: 1,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Derivate composte, moduli & dimo 23–24',
+        focus: 'Regola della catena, $\\exp$/$\\log$, inverse trigonometriche, valori assoluti e riscrittura 23–24.',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd26-p1', cat: 'pratica', min: 70, text: 'Derivate composte passo passo: $\\exp$, $\\log$, inverse trigonometriche (es. $\\frac{e^{\\sqrt{x}}}{x}$).' },
+          { id: 'd26-p2', cat: 'pratica', min: 50, text: 'Funzioni con valori assoluti e a tratti: punti angolosi, cuspidi, parametri (continuità e derivabilità).' },
+          { id: 'd26-t1', cat: 'teoria', min: 45, text: 'Riscrittura pulita **23** (*Teorema del confronto per integrali impropri*) — inclusa ipotesi $f\\ge 0$.' },
+          { id: 'd26-t2', cat: 'teoria', min: 30, text: 'Riscrittura **24** (*Condizione necessaria convergenza serie*) via $a_N = S_N - S_{N-1}$.' }
+        ]
+      },
+      {
+        id: '2026-12-27', label: 'Dom 27/12', shortDate: '27/12', weekday: 'Dom', phase: 1,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Derivata seconda, concavità & dimo 25–26',
+        focus: 'Concavità/convessità, flessi, derivabilità di ordine superiore e riscrittura criteri di confronto serie.',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd27-p1', cat: 'pratica', min: 70, text: 'Derivata seconda, segno di $f\'\'$, concavità/convessità e flessi (stile **2026 Q2**: $f(x)=e^{-\\frac{1}{2}x^2+x}-1$).' },
+          { id: 'd27-p2', cat: 'pratica', min: 50, text: 'Derivabilità di ordine superiore con moduli (stile **2024 Q2**: $f(x)=|x|^3$ e varianti $|x|^\\alpha$).' },
+          { id: 'd27-t1', cat: 'teoria', min: 40, text: 'Riscrittura **25** (*Criterio del confronto per le serie numeriche*).' },
+          { id: 'd27-t2', cat: 'teoria', min: 35, text: 'Riscrittura **26** (*Criterio del confronto asintotico per le serie numeriche*).' }
+        ]
+      },
+      {
+        id: '2026-12-28', label: 'Lun 28/12', shortDate: '28/12', weekday: 'Lun', phase: 1,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Asintoti, studio completo & chiusura riscrittura (27–28)',
+        focus: 'Trappola $\\sqrt{x^2}=|x|$ per $x\\to -\\infty$, 1 studio completo e fine riscrittura di TUTTE le dimostrazioni!',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd28-p1', cat: 'pratica', min: 50, text: 'Asintoti orizzontali/obliqui/verticali (stile **2025 Q1**: $f(x)=\\frac{\\sqrt{x^2+5}}{x+\\sin x+3}$, occhio a $x\\to-\\infty$).' },
+          { id: 'd28-p2', cat: 'pratica', min: 70, text: '1 studio di funzione completo con valore assoluto e grafico qualitativo (stile **2023 Es. 1**: $f(x)=\\frac{x-1}{e}+e^{-|x+3|}$).' },
+          { id: 'd28-t1', cat: 'teoria', min: 40, text: 'Riscrittura **27** (*Criterio del rapporto per le serie numeriche*).' },
+          { id: 'd28-t2', cat: 'teoria', min: 35, text: 'Riscrittura **28** (*Convergenza assoluta $\\implies$ semplice*) — **RISCRITTURA COMPLETATA!**' }
+        ]
+      },
+      {
+        id: '2026-12-29', label: 'Mar 29/12', shortDate: '29/12', weekday: 'Mar', phase: 1,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Taylor e limiti (1/2) & foglio bianco 15–18',
+        focus: 'McLaurin, algebra $o$-piccoli, cancellazioni e inizio ripasso attivo su foglio bianco.',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd29-p1', cat: 'pratica', min: 60, text: 'Ripasso tabella McLaurin ($e^x, \\sin, \\cos, \\tan, \\arctan, \\ln(1+x), (1+x)^\\alpha, \\frac{1}{1\\pm x}$) e sostituzioni ($\\cos 2x$, $\\sin x^2$).' },
+          { id: 'd29-p2', cat: 'pratica', min: 60, text: 'Algebra degli $o$-piccoli e 6–8 limiti con cancellazioni (fino al 4°–6° ordine).' },
+          { id: 'd29-t1', cat: 'teoria', min: 75, text: 'Foglio bianco senza appunti: **15** (Fermat), **16** (Rolle), **17** (Lagrange), **18** (Monotonia e costanti).' }
+        ]
+      },
+      { id: '2026-12-30', label: 'Mer 30/12', shortDate: '30/12', weekday: 'Mer', phase: 2, type: 'rest', loadText: 'Riposo', tableMinutes: 0, effectiveMinutes: 0, title: 'Pausa totale', tasks: [] },
+      { id: '2026-12-31', label: 'Gio 31/12', shortDate: '31/12', weekday: 'Gio', phase: 2, type: 'rest', loadText: 'Riposo', tableMinutes: 0, effectiveMinutes: 0, title: 'San Silvestro — Pausa totale', tasks: [] },
+      { id: '2027-01-01', label: 'Ven 01/01', shortDate: '01/01', weekday: 'Ven', phase: 2, type: 'rest', loadText: 'Riposo', tableMinutes: 0, effectiveMinutes: 0, title: 'Capodanno — Pausa totale', tasks: [] },
+      {
+        id: '2027-01-02', label: 'Sab 02/01', shortDate: '02/01', weekday: 'Sab', phase: 2,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Taylor con parametro (2/2) & dimo 19–20',
+        focus: 'Limiti con parametro $a$, coefficienti di prodotti/composte di Taylor, richiamo 19 e 20.',
+        timeline: [{ label: 'Pratica 1', min: 75, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 60, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 60, cat: 't' }],
+        tasks: [
+          { id: 'd02-p1', cat: 'pratica', min: 75, text: 'Limiti con **parametro** (stile **2023 Q2**: $\\lim_{x\\to 0^+}\\frac{e^{3x}-\\frac{1}{2}\\sin(6x)-1}{x^a}$ e **2024 Q3**).' },
+          { id: 'd02-p2', cat: 'pratica', min: 60, text: 'Coefficienti di Taylor di prodotti e composte (stile **2025 Q3** e **2026 Q3**: $\\log^2(1+x)\\sin(x^2)$) + 15 min richiamo derivate.' },
+          { id: 'd02-t1', cat: 'teoria', min: 60, text: 'Foglio bianco: **19** (Taylor–Peano, $(n-1)$ volte de l\'Hôpital!) e **20** (Differenza tra primitive).' }
+        ]
+      },
+      {
+        id: '2027-01-03', label: 'Dom 03/01', shortDate: '03/01', weekday: 'Dom', phase: 2,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Integrali definiti/indefiniti & Media Integrale (21)',
+        focus: 'Sostituzione, integrazione per parti, razionali fratte e teorema 21 (6 punti nel 2026!).',
+        timeline: [{ label: 'Pratica 1', min: 75, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 60, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 60, cat: 't' }],
+        tasks: [
+          { id: 'd03-p1', cat: 'pratica', min: 70, text: 'Integrali per **sostituzione** e **per parti** (stile **2025 Q5**: $\\int_0^1 xe^x\\,dx$, **2024 Es. 2**: $\\int_4^9\\frac{\\log\\sqrt{x}}{2\\sqrt{x}}\\,dx$).' },
+          { id: 'd03-p2', cat: 'pratica', min: 65, text: 'Integrali **razionali fratti** (stile **2025 Q4**, **2026 Q4**: $\\int_0^1\\frac{3x-2}{x^2-4}\\,dx$, **2023 Es. 2**).' },
+          { id: 'd03-t1', cat: 'teoria', min: 60, text: 'Foglio bianco: **21** (*Teorema della media integrale* — 6 pt nel 2026!) + **definizione esatta di primitiva** (2 pt nel 2026).' }
+        ]
+      },
+      {
+        id: '2027-01-04', label: 'Lun 04/01', shortDate: '04/01', weekday: 'Lun', phase: 2,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Funzione integrale & TFC (22) a memoria',
+        focus: 'Studio di $F(x)=\\int_a^x f(t)\\,dt$ e padronanza assoluta del Primo e Secondo TFC (uscito 3 volte su 4!).',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd04-p1', cat: 'pratica', min: 80, text: 'Studio della **funzione integrale** $F(x)=\\int_a^x f(t)\\,dt$: dominio, segno $F\'$, estremi e tangente orizzontale (**2025 Q2** e **2023 Q3**).' },
+          { id: 'd04-p2', cat: 'pratica', min: 40, text: '1–2 integrali fratti rapidi di richiamo + funzione integrale con estremo composto $g(x)$.' },
+          { id: 'd04-t1', cat: 'teoria', min: 75, text: '**22 (Primo e Secondo TFC)** interamente su foglio bianco senza appunti (controlla entrambe le dimostrazioni: $F\'=f$ e Newton–Leibniz!).' }
+        ]
+      },
+      {
+        id: '2027-01-05', label: 'Mar 05/01', shortDate: '05/01', weekday: 'Mar', phase: 2,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Integrali impropri con parametro & dimo 23',
+        focus: 'Presenti in 4 esami su 4! Casi al finito, a $+\\infty$, doppiamente impropri e quiz teorico.',
+        timeline: [{ label: 'Pratica 1', min: 75, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 60, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 60, cat: 't' }],
+        tasks: [
+          { id: 'd05-p1', cat: 'pratica', min: 75, text: 'Integrali impropri a $+\\infty$ con stime asintotiche/Taylor (stile **2024 Q4**, **2025 Q6**, **2026 Q5**).' },
+          { id: 'd05-p2', cat: 'pratica', min: 60, text: 'Casi **doppiamente impropri** (stile **2023 Q4**: $\\int_0^1\\frac{\\arctan(1/x^a)}{\\sqrt{1-x}}\\,dx$) + quiz teorico **2023 Q1**.' },
+          { id: 'd05-t1', cat: 'teoria', min: 60, text: 'Foglio bianco: **23** (Confronto impropri) + check ipotesi esatte di **21** e **22**.' }
+        ]
+      },
+      {
+        id: '2027-01-06', label: 'Mer 06/01', shortDate: '06/01', weekday: 'Mer', phase: 3,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Serie numeriche (1/2) & dimo 24–26',
+        focus: 'Termini positivi, condizione necessaria, asintotici con Taylor, radice/rapporto e termini negativi.',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd06-p1', cat: 'pratica', min: 70, text: 'Serie a termini positivi: condizione necessaria, confronto e asintotico con sviluppi di Taylor.' },
+          { id: 'd06-p2', cat: 'pratica', min: 50, text: 'Criterio **radice** e rapporto (stile **2026 Es. 1(i)**) + serie a termini **negativi** (stile **2024 Q1**: $\\log(1-n^2/e^n)$).' },
+          { id: 'd06-t1', cat: 'teoria', min: 75, text: 'Foglio bianco: **24** (Condizione necessaria), **25** (Confronto), **26** (Confronto asintotico).' }
+        ]
+      },
+      {
+        id: '2027-01-07', label: 'Gio 07/01', shortDate: '07/01', weekday: 'Gio', phase: 3,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Serie (2/2): Leibniz, telescopiche, somme & dimo 27–28',
+        focus: 'Convergenza assoluta vs semplice, serie telescopiche e calcolo somme esatte.',
+        timeline: [{ label: 'Pratica 1', min: 70, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 50, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd07-p1', cat: 'pratica', min: 65, text: 'Convergenza assoluta/semplice e **Criterio di Leibniz** (verifica sempre tutte le 3 ipotesi!).' },
+          { id: 'd07-p2', cat: 'pratica', min: 55, text: 'Serie **telescopiche** (stile **2026 Es. 1(iii)**: $e^{1/n}-e^{1/(n+1)}$) e **somme esatte** (stile **2026 Q1**).' },
+          { id: 'd07-t1', cat: 'teoria', min: 75, text: 'Foglio bianco: **27** (Rapporto), **28** (Conv. assoluta $\\implies$ semplice) + **enunciato esatto Leibniz**.' }
+        ]
+      },
+      {
+        id: '2027-01-08', label: 'Ven 08/01', shortDate: '08/01', weekday: 'Ven', phase: 3,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Serie con parametro & check globale 15–28',
+        focus: 'Studio completo per $\\alpha>0$ e $\\alpha\\in\\mathbb{R}$ inclusi casi $\\alpha\\le 0$. Mappa delle dimostrazioni deboli.',
+        timeline: [{ label: 'Pratica 1', min: 75, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Pratica 2', min: 60, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 60, cat: 't' }],
+        tasks: [
+          { id: 'd08-p1', cat: 'pratica', min: 75, text: 'Serie con parametro $\\alpha > 0$ (stile **2025 Es. 1**: $\\frac{1}{\\sqrt{n}}-\\frac{1}{\\sqrt{\\alpha n+1}}+\\frac{(-1)^n}{\\log n}$).' },
+          { id: 'd08-p2', cat: 'pratica', min: 60, text: 'Serie con parametro reale $\\alpha, \\beta \\in \\mathbb{R}$ (stile **2024 Es. 1**: $\\alpha^n\\frac{\\log n}{n}$ e **2026 Es. 1(ii)**).' },
+          { id: 'd08-t1', cat: 'teoria', min: 60, text: 'Check rapido di **tutte le 15–28**: enunciato + ipotesi + idea chiave; segna quelle su cui esiti.' }
+        ]
+      },
+      {
+        id: '2027-01-09', label: 'Sab 09/01', shortDate: '09/01', weekday: 'Sab', phase: 4,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Simulazione #1 — 20230117A completa',
+        focus: 'Prima prova reale cronometrata senza appunti + correzione e rinforzo lacune.',
+        timeline: [{ label: 'Simulazione #1', min: 90, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Correzione', min: 30, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria debole', min: 75, cat: 't' }],
+        tasks: [
+          { id: 'd09-p1', cat: 'pratica', min: 120, text: '**Simulazione #1:** svolgi **`20230117A`** completa senza appunti + correzione riga per riga.' },
+          { id: 'd09-t1', cat: 'teoria', min: 75, text: 'Ripeti 2 dimostrazioni segnate deboli l\'08/01 + 1–2 esercizi mirati sulle lacune emerse.' }
+        ]
+      },
+      {
+        id: '2027-01-10', label: 'Dom 10/01', shortDate: '10/01', weekday: 'Dom', phase: 4,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Simulazione #2 — 20240111A + 20250110A',
+        focus: 'Allenamento con soglie separate (2024) e blocchi chiave del 2025.',
+        timeline: [{ label: '20240111A', min: 105, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: '20250110A', min: 60, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Teoria', min: 30, cat: 't' }],
+        tasks: [
+          { id: 'd10-p1', cat: 'pratica', min: 105, text: 'Svolgi **`20240111A`** (quiz + Es. 1 + Es. 2) con correzione e controllo soglie minime (2/5, 3.5/7, 2/4).' },
+          { id: 'd10-p2', cat: 'pratica', min: 60, text: 'Svolgi esercizi chiave di **`20250110A`** (Q1, Q2, Q3, Q6 ed Es. 1).' },
+          { id: 'd10-t1', cat: 'teoria', min: 30, text: 'Ripasso mirato sulle 2 dimostrazioni che ancora ti inceppano (tra **21, 22, 23, 25–28**).' }
+        ]
+      },
+      {
+        id: '2027-01-11', label: 'Lun 11/01', shortDate: '11/01', weekday: 'Lun', phase: 4,
+        type: 'full', loadText: '3h 15m / 3h 30m', tableMinutes: 210, effectiveMinutes: 195,
+        preset: 'full', title: 'Simulazione #3 — 20260113A (la più recente!)',
+        focus: 'Simulazione fedele all\'ultimo appello di Cipriani + consolidamento lista anti-errori.',
+        timeline: [{ label: 'Simulazione #3', min: 100, cat: 'p' }, { label: 'Pausa', min: 10, cat: 'b' }, { label: 'Correzione', min: 35, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Anti-errori', min: 60, cat: 't' }],
+        tasks: [
+          { id: 'd11-p1', cat: 'pratica', min: 135, text: '**Simulazione #3:** svolgi **`20260113A`** completa cronometrata + correzione dettagliata.' },
+          { id: 'd11-t1', cat: 'teoria', min: 60, text: 'Aggiorna la **lista anti-errori** + verifica a memoria **21, 22, Leibniz e definizione di primitiva**.' }
+        ]
+      },
+      {
+        id: '2027-01-12', label: 'Mar 12/01', shortDate: '12/01', weekday: 'Mar', phase: 4,
+        type: 'vigilia', loadText: '2h 00m (vigilia)', tableMinutes: 120, effectiveMinutes: 115,
+        preset: 'vigilia', title: 'Vigilia — Rifinitura leggera & riposo mentale',
+        focus: 'Niente esercizi nuovi! Solo formulario, errori frequenti e ripasso orale degli enunciati.',
+        timeline: [{ label: 'Formulario/Errori', min: 45, cat: 'p' }, { label: 'Pausa', min: 5, cat: 'b' }, { label: 'Enunciati 15–28', min: 70, cat: 't' }],
+        tasks: [
+          { id: 'd12-p1', cat: 'pratica', min: 45, text: 'Rilettura formulario (derivate, McLaurin, primitive, somme notevoli) ed errori commessi il 9–11/01.' },
+          { id: 'd12-t1', cat: 'teoria', min: 70, text: 'Ripasso orale/mentale di **enunciati e ipotesi** di **15–28** + Leibniz e primitiva. Vai a dormire presto!' }
+        ]
+      },
+      { id: '2027-01-13', label: 'Mer 13/01', shortDate: '13/01', weekday: 'Mer', phase: 4, type: 'exam', loadText: 'ESAME', tableMinutes: 0, effectiveMinutes: 0, title: '🎯 Seconda Prova di Analisi Matematica 1', tasks: [] }
+    ];
+
+    const PROOFS = [
+      { id: 'p15', code: '15', title: 'Teorema di Fermat', freq: '', priority: false, defaultStatus: 'rewritten', hint: '$x_0$ estremo locale interno e $f$ derivabile in $x_0 \\implies f\'(x_0)=0$. Usa limite destro e sinistro del rapporto incrementale.' },
+      { id: 'p16', code: '16', title: 'Teorema di Rolle', freq: '', priority: false, defaultStatus: 'rewritten', hint: '$f\\in C([a,b])$, derivabile in $(a,b)$, $f(a)=f(b)$. Usa Weierstrass + Fermat (caso costante vs estremo interno).' },
+      { id: 'p17', code: '17', title: 'Teorema di Lagrange', freq: '', priority: false, defaultStatus: 'rewritten', hint: 'Funzione ausiliaria $g(x)=f(x)-\\frac{f(b)-f(a)}{b-a}(x-a)$, poi applica Rolle.' },
+      { id: 'p18', code: '18', title: 'Test di monotonia e funzioni costanti in un intervallo', freq: '', priority: false, defaultStatus: 'rewritten', hint: 'Si dimostra applicando Lagrange su due punti generici $x_1 < x_2$ dell\'intervallo.' },
+      { id: 'p19', code: '19', title: 'Formula di Taylor con resto di Peano', freq: '', priority: false, defaultStatus: 'rewritten', hint: 'De l\'Hôpital applicato $(n-1)$ volte (non $n$!), poi definizione di derivata $n$-esima in $x_0$.' },
+      { id: 'p20', code: '20', title: 'Struttura integrale indefinito: differenza tra primitive', freq: 'Manca evidenziazione', priority: false, defaultStatus: 'check', hint: 'Ipotesi chiave: il dominio $I$ deve essere un **intervallo**! $h=F-G$ ha $h\'=0$ su $I \\implies h=c$.' },
+      { id: 'p21', code: '21', title: 'Teorema della media integrale', freq: '2026 (6 pt)', priority: true, defaultStatus: 'rewritten', hint: '$f\\in C([a,b]) \\implies \\exists c\\in[a,b]: \\frac{1}{b-a}\\int_a^b f = f(c)$. Weierstrass + Teorema valori intermedi.' },
+      { id: 'p22a', code: '22a', title: 'Primo Teorema Fondamentale del Calcolo', freq: '2023 · 2024 · 2025', priority: true, defaultStatus: 'rewritten', hint: 'Verifica convenzione di Cipriani: $F\'(x)=f(x)$ (rapporto incrementale + Media integrale + continuità $f$ con $c(h)\\to x$).' },
+      { id: 'p22b', code: '22b', title: 'Secondo Teorema Fondamentale del Calcolo (Newton–Leibniz)', freq: '2023 · 2024 · 2025', priority: true, defaultStatus: 'to_rewrite', hint: 'Partizione $P$, somma telescopica $\\sum [F(x_k)-F(x_{k-1})]$, Lagrange su $I_k$, incastro $s(f,P)\\le F(b)-F(a)\\le S(f,P)$, poi $\\sup/\\inf$.' },
+      { id: 'p23', code: '23', title: 'Teorema del confronto per integrali impropri', freq: 'Quiz/esami ogni anno', priority: true, defaultStatus: 'to_rewrite', hint: 'Ipotesi: $0\\le f\\le g$! $F(R)=\\int_a^R f$ è monotona crescente e limitata da $L=\\int_a^{+\\infty} g$.' },
+      { id: 'p24', code: '24', title: 'Condizione necessaria per la convergenza di una serie', freq: 'Spiegata 26/12', priority: false, defaultStatus: 'check', hint: '$a_N = S_N - S_{N-1} \\to S - S = 0$. Evita $\\infty - \\infty$! È necessaria, NON sufficiente (controesempio: $\\sum 1/n$).' },
+      { id: 'p25', code: '25', title: 'Criterio del confronto per le serie numeriche', freq: '', priority: true, defaultStatus: 'to_rewrite', hint: '$0\\le a_n\\le b_n$. Somme parziali $S_N$ monotone crescenti e maggiorate da $T_N \\le T < +\\infty$.' },
+      { id: 'p26', code: '26', title: 'Criterio del confronto asintotico per le serie numeriche', freq: '', priority: true, defaultStatus: 'to_rewrite', hint: '$a_n, b_n > 0$ e $a_n/b_n \\to L\\in(0,+\\infty)$. Usa $\\varepsilon=L/2$: $\\frac{L}{2}b_n \\le a_n \\le \\frac{3L}{2}b_n$ definitivamente, poi #25.' },
+      { id: 'p27', code: '27', title: 'Criterio del rapporto per le serie numeriche', freq: '', priority: false, defaultStatus: 'to_rewrite', hint: '$a_n>0$, $a_{n+1}/a_n \\to L$. Se $L<1$, fissa $q\\in(L,1)$ e maggiora con serie geometrica $C q^n$. Se $L>1$, $a_n$ non va a $0$.' },
+      { id: 'p28', code: '28', title: 'Convergenza assoluta implica convergenza semplice', freq: '', priority: true, defaultStatus: 'to_rewrite', hint: 'Trucco $0\\le a_n + |a_n| \\le 2|a_n|$: per confronto converge $\\sum(a_n+|a_n|)$, poi sottrai $\\sum|a_n|$ per linearità!' },
+      { id: 'px1', code: 'Extra 1', title: 'Enunciato: Criterio di Leibniz', freq: '2026 (2 pt)', priority: true, defaultStatus: 'to_rewrite', hint: '3 ipotesi su $a_n$: (1) $a_n \\ge 0$ (def.), (2) $a_n$ decrescente (def.), (3) $\\lim a_n = 0 \\implies \\sum (-1)^n a_n$ converge.' },
+      { id: 'px2', code: 'Extra 2', title: 'Definizione: primitiva $F$ di una funzione $f$', freq: '2026 (2 pt)', priority: true, defaultStatus: 'to_rewrite', hint: 'Dato un intervallo $I$, $F:I\\to\\mathbb{R}$ si dice primitiva di $f$ su $I$ se $F$ è derivabile su $I$ e $F\'(x)=f(x)$ $\\forall x\\in I$.' }
+    ];
+
+    const EXAMS = [
+      {
+        id: '20230117A', title: '20230117A · Seconda prova', date: '17-01-2023', note: 'Include studio funzione completo + grafico qualitativo.',
+        items: [
+          { id: 'e23-q1', text: 'Q1 [1 pt]: Continuità su $[0,1)$ e integrabilità' },
+          { id: 'e23-q2', text: 'Q2 [2 pt]: $\\lim_{x\\to 0^+}\\frac{e^{3x}-\\frac{1}{2}\\sin(6x)-1}{x^a}$' },
+          { id: 'e23-q3', text: 'Q3 [1 pt]: $F(x)=\\int_1^x \\frac{(\\sin t)^2}{t^2+1}\\,dt$' },
+          { id: 'e23-q4', text: 'Q4 [1 pt]: $\\int_0^1\\frac{\\arctan(1/x^a)}{\\sqrt{1-x}}\\,dx$' },
+          { id: 'e23-e1', text: 'Es. 1 [4 pt]: Studio $f(x)=\\frac{x-1}{e}+e^{-|x+3|}$' },
+          { id: 'e23-e2', text: 'Es. 2 [2 pt]: $\\int_{\\ln 2}^{\\ln 5}\\frac{e^{3x}}{e^{2x}-1}\\,dx$' },
+          { id: 'e23-t1', text: 'Teoria [5 pt]: Primo Teorema Fondamentale del Calcolo' }
+        ]
+      },
+      {
+        id: '20240111A', title: '20240111A · Seconda prova', date: '11-01-2024', note: 'Soglie separate: quiz 2/5 · esercizi 3,5/7 · teoria 2/4.',
+        items: [
+          { id: 'e24-q1', text: 'Q1 [2 pt]: $\\sum_{n=1}^{+\\infty}\\log\\left(1-\\frac{n^2}{e^n}\\right)$' },
+          { id: 'e24-q2', text: 'Q2 [1 pt]: Derivabilità di $f(x)=|x|^3$' },
+          { id: 'e24-q3', text: 'Q3 [1 pt]: $\\lim_{x\\to 0^+}\\frac{\\cos(2x)-1+2x^2}{x^4}$' },
+          { id: 'e24-q4', text: 'Q4 [1 pt]: $\\int_1^{+\\infty}\\sin\\left(\\frac{1}{x^\\alpha}\\right)\\frac{1}{\\sqrt[3]{x+1}}\\,dx$' },
+          { id: 'e24-e1', text: 'Es. 1 [4 pt]: $\\sum_{n=2}^{+\\infty}\\alpha^n\\frac{\\log n}{n}$ ($\\alpha\\in\\mathbb{R}$)' },
+          { id: 'e24-e2', text: 'Es. 2 [3 pt]: $\\int_4^9\\frac{\\log\\sqrt{x}}{2\\sqrt{x}}\\,dx$' },
+          { id: 'e24-t1', text: 'Teoria [4 pt]: Primo Teorema Fondamentale del Calcolo' }
+        ]
+      },
+      {
+        id: '20250110A', title: '20250110A · Appello A', date: '10-01-2025', note: 'Occhio alla trappola $\\sqrt{x^2}=|x|$ nel Q1.',
+        items: [
+          { id: 'e25-q1', text: 'Q1 [0.5 pt]: Asintoti $f(x)=\\frac{\\sqrt{x^2+5}}{x+\\sin x+3}$' },
+          { id: 'e25-q2', text: 'Q2 [1 pt]: $F(x)=\\int_0^x\\frac{t^2-1}{\\arctan(t^4)+1}\\,dt$' },
+          { id: 'e25-q3', text: 'Q3 [1 pt]: Taylor ordine 3 di $1-x+\\frac{1}{2}\\log(1+2x)$' },
+          { id: 'e25-q4', text: 'Q4 [1 pt]: $\\int_1^2\\frac{1}{x^2+2x}\\,dx$' },
+          { id: 'e25-q5', text: 'Q5 [1 pt]: $\\int_0^1 x e^x\\,dx$' },
+          { id: 'e25-q6', text: 'Q6 [0.5 pt]: $\\int_1^{+\\infty}\\frac{\\cos^3 x+5}{1+e^{\\alpha x}}\\,dx$' },
+          { id: 'e25-e1', text: 'Es. 1 [6 pt]: $\\sum_{n=2}^{+\\infty}\\left(\\frac{1}{\\sqrt{n}}-\\frac{1}{\\sqrt{\\alpha n+1}}+\\frac{(-1)^n}{\\log n}\\right)$' },
+          { id: 'e25-t2', text: 'Teoria [5 pt]: Primo Teorema Fondamentale del Calcolo' }
+        ]
+      },
+      {
+        id: '20260113A', title: '20260113A · Prova 2 A (più recente)', date: '13-01-2026', note: 'Teoria da 10 pt (Leibniz + primitiva + Media Integrale).',
+        items: [
+          { id: 'e26-q1', text: 'Q1 [2 pt]: Somma $\\sum_{n=1}^{\\infty}\\left(\\frac{1}{2^n}+\\frac{(\\ln 2)^n}{n!}\\right)$' },
+          { id: 'e26-q2', text: 'Q2 [2 pt]: Concavità $f(x)=e^{-\\frac{1}{2}x^2+x}-1$' },
+          { id: 'e26-q3', text: 'Q3 [2 pt]: Coeff. $x^5$ di $\\log^2(1+x)\\sin(x^2)$' },
+          { id: 'e26-q4', text: 'Q4 [2 pt]: $\\int_0^1\\frac{3x-2}{x^2-4}\\,dx$' },
+          { id: 'e26-q5', text: 'Q5 [2 pt]: $\\int_1^{+\\infty}\\frac{\\arctan(x)\\sin^\\alpha(1/x)}{x(e^{1/x^3}-1)}\\,dx$' },
+          { id: 'e26-e1a', text: 'Es. 1(i) [2 pt]: $\\sum_{n=1}^{\\infty}\\left(\\frac{n^2+1}{n^2+n+1}\\right)^{n^2}$' },
+          { id: 'e26-e1b', text: 'Es. 1(ii) [2 pt]: $\\sum_{n=1}^{\\infty}(-1)^n\\frac{n}{n^2+\\beta^2}$ ($\\beta\\in\\mathbb{R}$)' },
+          { id: 'e26-e1c', text: 'Es. 1(iii) [2 pt]: $\\sum_{n=1}^{\\infty}\\left(e^{1/n}-e^{1/(n+1)}\\right)$' },
+          { id: 'e26-t1', text: 'Teoria D1–D2 [4 pt]: Enunciato Leibniz + def. primitiva' },
+          { id: 'e26-t3', text: 'Teoria D3 [6 pt]: Teorema della media integrale' }
+        ]
+      }
+    ];
+
+    const DEFAULT_ERRORS = [
+      { id: 'err-1', text: 'Fattoriali in McLaurin: $\\ln(1+x)$ e $\\arctan x$ NON hanno $k!$ al denominatore; $\\tan x$ ha $\\frac{1}{3}x^3$ (non $\\frac{1}{6}$).', done: false },
+      { id: 'err-2', text: 'Radice quadrata per $x\\to -\\infty$: $\\sqrt{x^2}=|x|=-x$, MAI $x$!', done: false },
+      { id: 'err-3', text: 'Integrale improprio con due estremi singolari (es. $0$ e $1$): spezzalo sempre in due integrali e richiedi la convergenza di entrambi.', done: false },
+      { id: 'err-4', text: 'Serie con parametro $\\alpha\\in\\mathbb{R}$: controlla separatamente $\\alpha>0$, $\\alpha=0$ e $\\alpha<0$ (non scordare segni alterni!).', done: false },
+      { id: 'err-5', text: 'Somma esponenziale/geometrica: guarda sempre da che indice parte la serie ($n=0$ vs $n=1$ vs $n=2$)!', done: false },
+      { id: 'err-6', text: 'Ipotesi fondamentali nelle dimostrazioni: dominio **intervallo** (#20), $f\\ge 0$ (#23), $a_n$ decrescente e $\\to 0$ (Leibniz).', done: false },
+      { id: 'err-7', text: 'Soglie separate: non saltare quiz o teoria per fare due integrali in più.', done: false }
+    ];
+
+    const TIMER_PRESETS = {
+      full: {
+        name: 'Seduta Tipo · 3h 30m', short: '3h 30m',
+        blocks: [
+          { label: 'Blocco 1 · Pratica', min: 70, cat: 'p' },
+          { label: 'Pausa', min: 10, cat: 'b' },
+          { label: 'Blocco 2 · Pratica', min: 50, cat: 'p' },
+          { label: 'Pausa', min: 5, cat: 'b' },
+          { label: 'Blocco 3 · Teoria', min: 75, cat: 't' }
+        ]
+      },
+      light: {
+        name: 'Leggera · 1h 45m', short: '1h 45m',
+        blocks: [
+          { label: 'Pratica', min: 55, cat: 'p' },
+          { label: 'Pausa', min: 5, cat: 'b' },
+          { label: 'Teoria', min: 45, cat: 't' }
+        ]
+      },
+      vigilia: {
+        name: 'Vigilia · 2h 00m', short: '2h 00m',
+        blocks: [
+          { label: 'Formulario & Errori', min: 45, cat: 'p' },
+          { label: 'Pausa', min: 5, cat: 'b' },
+          { label: 'Enunciati Orali', min: 70, cat: 't' }
+        ]
+      },
+      pomo: {
+        name: 'Pomodoro 25/5', short: '25/5',
+        blocks: [
+          { label: 'Focus', min: 25, cat: 'p' },
+          { label: 'Pausa', min: 5, cat: 'b' },
+          { label: 'Focus', min: 25, cat: 'p' },
+          { label: 'Pausa', min: 5, cat: 'b' }
+        ]
+      }
+    };
+
+    const STATUS_ORDER = ['to_rewrite', 'check', 'rewritten', 'memorized'];
+    const STATUS_META = {
+      to_rewrite: { label: 'Da riscrivere', badge: 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-700', bar: 'bg-purple-500' },
+      check: { label: 'Da verificare', badge: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700', bar: 'bg-amber-400' },
+      rewritten: { label: 'Riscritta', badge: 'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-700', bar: 'bg-blue-500' },
+      memorized: { label: 'A memoria ✓', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700', bar: 'bg-emerald-500' }
+    };
+
+    // =========================================================================
+    // STORAGE DIAGNOSTICS & STATE
+    // =========================================================================
+    let storageAvailable = false;
+    let inIframe = false;
+    let isFileProtocol = false;
+    let dirtySinceSync = false;
+    let autoSyncTimer = null;
+    let gistSyncInProgress = false;
+
+    function detectEnvironment() {
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      isFileProtocol = window.location.protocol === 'file:';
+      try {
+        const t = '__analisi1_ls_test__';
+        localStorage.setItem(t, '1');
+        const v = localStorage.getItem(t);
+        localStorage.removeItem(t);
+        storageAvailable = (v === '1');
+      } catch (e) {
+        storageAvailable = false;
+      }
+    }
+
+    function getDefaultState() {
+      const proofStatuses = {};
+      PROOFS.forEach(p => { proofStatuses[p.id] = p.defaultStatus; });
+      return {
+        version: 2,
+        updatedAt: Date.now(),
+        lastExportAt: null,
+        catchupDismissed: false,
+        tasks: {},
+        dayNotes: {},
+        studyMinutes: {},
+        proofStatuses,
+        proofNotes: {},
+        examItems: {},
+        errors: JSON.parse(JSON.stringify(DEFAULT_ERRORS)),
+        settings: {
+          theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+          soundEnabled: true
+        }
+      };
+    }
+
+    function mergeWithDefaults(parsed) {
+      const base = getDefaultState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      return {
+        ...base,
+        ...parsed,
+        version: 2,
+        tasks: { ...base.tasks, ...(parsed.tasks || {}) },
+        dayNotes: { ...base.dayNotes, ...(parsed.dayNotes || {}) },
+        studyMinutes: { ...base.studyMinutes, ...(parsed.studyMinutes || {}) },
+        proofStatuses: { ...base.proofStatuses, ...(parsed.proofStatuses || {}) },
+        proofNotes: { ...base.proofNotes, ...(parsed.proofNotes || {}) },
+        examItems: { ...base.examItems, ...(parsed.examItems || {}) },
+        errors: Array.isArray(parsed.errors) ? parsed.errors : base.errors,
+        settings: { ...base.settings, ...(parsed.settings || {}) }
+      };
+    }
+
+    function loadState() {
+      if (!storageAvailable) return getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return mergeWithDefaults(JSON.parse(raw));
+        // Try reading legacy keys from earlier version if same origin
+        for (const k of LEGACY_KEYS) {
+          const leg = localStorage.getItem(k);
+          if (leg) {
+            const p = JSON.parse(leg);
+            if (p && typeof p === 'object') {
+              showToast('Recuperati dati da una versione precedente!');
+              return mergeWithDefaults(p);
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Errore lettura stato:', e);
+      }
+      return getDefaultState();
+    }
+
+    function loadGistConfig() {
+      if (!storageAvailable) return { token: '', gistId: '', autoSync: false, lastSyncAt: null };
+      try {
+        const raw = localStorage.getItem(GIST_CFG_KEY);
+        if (raw) return { token: '', gistId: '', autoSync: false, lastSyncAt: null, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { token: '', gistId: '', autoSync: false, lastSyncAt: null };
+    }
+
+    function saveGistConfig() {
+      if (!storageAvailable) return;
+      try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistCfg)); } catch (e) {}
+    }
+
+    let state;
+    let gistCfg;
+    let currentTab = 'programma';
+    let currentPhase = 'all';
+    let currentProofFilter = 'all';
+    let selectedDayId = '2026-12-27';
+
+    // Determine "today" in local date (YYYY-MM-DD)
+    function getTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getInitialSelectedDay() {
+      const today = getTodayIso();
+      if (DAYS.some(d => d.id === today)) return today;
+      if (today < '2026-12-24') return '2026-12-24';
+      return '2027-01-12';
+    }
+
+    function saveState(skipTimestamp = false) {
+      if (!skipTimestamp) state.updatedAt = Date.now();
+      let savedLocal = false;
+      if (storageAvailable) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          savedLocal = true;
+        } catch (e) {
+          storageAvailable = false;
+          savedLocal = false;
+          updateStorageWarningUI();
+        }
+      }
+      if (!skipTimestamp) {
+        dirtySinceSync = true;
+        if (gistCfg.token && gistCfg.autoSync) {
+          clearTimeout(autoSyncTimer);
+          autoSyncTimer = setTimeout(() => { pushToGist(true); }, 2000);
+        }
+      }
+      updateSyncStatusBadge(savedLocal);
+    }
+
+    function updateStorageWarningUI() {
+      const banner = document.getElementById('storage-warning-banner');
+      const text = document.getElementById('storage-warning-text');
+      const diag = document.getElementById('modal-env-diag');
+      if (!storageAvailable) {
+        banner.classList.remove('hidden');
+        text.textContent = 'ATTENZIONE: il salvataggio locale del browser è bloccato in questa finestra! Ogni ricarica cancellerà le spunte finché non sposti il file su GitHub Pages (o usi GitHub Gist / Export JSON).';
+        diag.textContent = 'Stato: localStorage BLOCCATO · usa GitHub Pages o Gist Sync.';
+      } else if (inIframe) {
+        banner.classList.remove('hidden');
+        text.textContent = 'Stai usando il sito dentro una finestra di anteprima/iframe: l\'origine potrebbe cambiare e azzerare le spunte. Pubblica index.html su GitHub Pages per un salvataggio stabile!';
+        diag.textContent = 'Stato: iframe/preview isolato · localStorage attivo ma NON garantito tra sessioni.';
+      } else if (isFileProtocol) {
+        diag.textContent = 'Stato: aperto da file locale (file://) · salvato solo in questo browser. Su GitHub Pages avrai HTTPS fisso + Sync telefono.';
+      } else {
+        banner.classList.add('hidden');
+        diag.textContent = `Stato: HTTPS/web attivo (${window.location.hostname}) · localStorage stabile.`;
+      }
+    }
+
+    function fmtTime(ts) {
+      if (!ts) return 'mai';
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    function fmtDateTime(ts) {
+      if (!ts) return 'mai';
+      const d = new Date(ts);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${fmtTime(ts)}`;
+    }
+
+    function updateSyncStatusBadge(savedLocal = storageAvailable) {
+      const btn = document.getElementById('sync-status-btn');
+      const dot = document.getElementById('sync-status-dot');
+      const lbl = document.getElementById('sync-status-label');
+      const sh = document.getElementById('sync-status-short');
+      const expLbl = document.getElementById('last-export-label');
+      if (expLbl) expLbl.textContent = state.lastExportAt ? fmtDateTime(state.lastExportAt) : 'mai';
+
+      if (gistSyncInProgress) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300';
+        dot.className = 'w-2 h-2 rounded-full bg-blue-500 animate-pulse-soft';
+        lbl.textContent = 'Sync GitHub...';
+        sh.textContent = 'Sync...';
+        return;
+      }
+
+      if (!savedLocal) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-950/60 dark:border-rose-700 dark:text-rose-200';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse-soft';
+        lbl.textContent = 'Non salvato!';
+        sh.textContent = 'Alert';
+        return;
+      }
+
+      if (gistCfg.token && gistCfg.gistId) {
+        if (dirtySinceSync) {
+          btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-300';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          lbl.textContent = 'Modifiche non su GitHub';
+          sh.textContent = 'Push';
+        } else {
+          btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          lbl.textContent = `GitHub ${fmtTime(gistCfg.lastSyncAt)}`;
+          sh.textContent = 'Cloud ✓';
+        }
+        return;
+      }
+
+      if (inIframe) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        lbl.textContent = 'Preview (temporaneo)';
+        sh.textContent = 'Backup';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shadow-sm bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        lbl.textContent = `Salvato ${fmtTime(state.updatedAt)}`;
+        sh.textContent = 'Salvato';
+      }
+    }
+
+    // Warn before closing tab if storage is blocked or un-synced Gist changes exist
+    window.addEventListener('beforeunload', (e) => {
+      const hasChanges = Object.keys(state.tasks).length > 0 || Object.keys(state.dayNotes).length > 0;
+      const unsafeLocal = (!storageAvailable && hasChanges);
+      const pendingCloud = (gistCfg.token && gistCfg.gistId && dirtySinceSync);
+      if (unsafeLocal || pendingCloud) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // =========================================================================
+    // GITHUB GIST CLOUD SYNC
+    // =========================================================================
+    function showGistFeedback(msg, type = 'info') {
+      const box = document.getElementById('gist-feedback');
+      const cls = {
+        ok: 'bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200',
+        err: 'bg-rose-50 border border-rose-200 text-rose-800 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-200',
+        info: 'bg-blue-50 border border-blue-200 text-blue-800 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-200'
+      }[type];
+      box.className = `rounded-lg p-2.5 text-xs ${cls}`;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function updateGistShareBox() {
+      const box = document.getElementById('gist-share-box');
+      const disp = document.getElementById('gist-id-display');
+      if (gistCfg.gistId) {
+        disp.textContent = gistCfg.gistId;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    async function saveGistConfigAndPush() {
+      const token = document.getElementById('gist-token-input').value.trim();
+      const gistId = document.getElementById('gist-id-input').value.trim();
+      const autoSync = document.getElementById('gist-autosync-toggle').checked;
+      if (!token) {
+        showGistFeedback('Inserisci prima un GitHub Personal Access Token con permesso "gist".', 'err');
+        return;
+      }
+      gistCfg.token = token;
+      gistCfg.gistId = gistId;
+      gistCfg.autoSync = autoSync;
+      saveGistConfig();
+      await pushToGist(false);
+    }
+
+    async function pushToGist(silent = false) {
+      if (!gistCfg.token) return;
+      gistSyncInProgress = true;
+      updateSyncStatusBadge();
+      try {
+        const body = {
+          description: 'Backup Piano di Studio Analisi I PoliMi (Seconda Prova 13/01/2027)',
+          public: false,
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) }
+          }
+        };
+        const isUpdate = Boolean(gistCfg.gistId);
+        const url = isUpdate ? `https://api.github.com/gists/${encodeURIComponent(gistCfg.gistId)}` : 'https://api.github.com/gists';
+        const res = await fetch(url, {
+          method: isUpdate ? 'PATCH' : 'POST',
+          headers: {
+            'Authorization': `token ${gistCfg.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        gistCfg.gistId = data.id;
+        gistCfg.lastSyncAt = Date.now();
+        dirtySinceSync = false;
+        saveGistConfig();
+        const idInp = document.getElementById('gist-id-input');
+        if (idInp) idInp.value = gistCfg.gistId;
+        updateGistShareBox();
+        if (!silent) showGistFeedback(`Salvato su GitHub Gist privato! (ID: ${gistCfg.gistId})`, 'ok');
+        showToast('☁️ Sincronizzato su GitHub');
+      } catch (e) {
+        if (!silent) showGistFeedback(`Errore sync GitHub: ${e.message}. Controlla token (permesso gist) e Gist ID.`, 'err');
+        else showToast('⚠️ Errore auto-sync GitHub');
+      } finally {
+        gistSyncInProgress = false;
+        updateSyncStatusBadge();
+      }
+    }
+
+    async function pullFromGist(silentCheck = false) {
+      const tokenEl = document.getElementById('gist-token-input');
+      const idEl = document.getElementById('gist-id-input');
+      const token = (tokenEl && tokenEl.value.trim()) || gistCfg.token;
+      const gistId = (idEl && idEl.value.trim()) || gistCfg.gistId;
+      if (!token || !gistId) {
+        if (!silentCheck) showGistFeedback('Inserisci sia il Token sia il Gist ID per scaricare i dati.', 'err');
+        return;
+      }
+      gistSyncInProgress = true;
+      updateSyncStatusBadge();
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const file = data.files && data.files[GIST_FILENAME];
+        if (!file || !file.content) throw new Error(`File "${GIST_FILENAME}" non trovato in questo Gist.`);
+        const remote = JSON.parse(file.content);
+
+        if (silentCheck) {
+          if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
+            state = mergeWithDefaults(remote);
+            dirtySinceSync = false;
+            gistCfg.lastSyncAt = Date.now();
+            saveGistConfig();
+            saveState(true);
+            renderAll();
+            showToast('☁️ Progressi aggiornati da GitHub!');
+          }
+        } else {
+          if ((remote.updatedAt || 0) < (state.updatedAt || 0)) {
+            const ok = confirm('I dati locali risultano più recenti di quelli su GitHub. Vuoi sovrascrivere comunque i dati locali?');
+            if (!ok) { gistSyncInProgress = false; updateSyncStatusBadge(); return; }
+          }
+          gistCfg.token = token;
+          gistCfg.gistId = gistId;
+          gistCfg.autoSync = document.getElementById('gist-autosync-toggle').checked;
+          gistCfg.lastSyncAt = Date.now();
+          dirtySinceSync = false;
+          saveGistConfig();
+          state = mergeWithDefaults(remote);
+          saveState(true);
+          applyTheme();
+          renderAll();
+          updateGistShareBox();
+          showGistFeedback(`Caricato da GitHub (ultimo salvataggio remoto: ${fmtDateTime(remote.updatedAt)}).`, 'ok');
+          showToast('⬇ Dati ripristinati da GitHub');
+        }
+      } catch (e) {
+        if (!silentCheck) showGistFeedback(`Errore caricamento da GitHub: ${e.message}`, 'err');
+      } finally {
+        gistSyncInProgress = false;
+        updateSyncStatusBadge();
+      }
+    }
+
+    function disconnectGist() {
+      if (!confirm('Vuoi scollegare GitHub Gist da questo browser? (Il Gist sul tuo account non verrà eliminato.)')) return;
+      gistCfg = { token: '', gistId: '', autoSync: false, lastSyncAt: null };
+      saveGistConfig();
+      document.getElementById('gist-token-input').value = '';
+      document.getElementById('gist-id-input').value = '';
+      document.getElementById('gist-autosync-toggle').checked = false;
+      updateGistShareBox();
+      showGistFeedback('GitHub Gist scollegato da questo dispositivo.', 'info');
+      updateSyncStatusBadge();
+    }
+
+    // =========================================================================
+    // JSON BACKUP & BASE64 CODE
+    // =========================================================================
+    function exportJsonBackup() {
+      try {
+        state.lastExportAt = Date.now();
+        saveState(true);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `analisi1-backup-${getTodayIso()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('📦 Backup JSON scaricato!');
+      } catch (e) {
+        showToast('Errore export JSON: ' + e.message);
+      }
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = mergeWithDefaults(parsed);
+          saveState();
+          applyTheme();
+          renderAll();
+          showToast('✓ Backup importato con successo!');
+          closeSyncModal();
+        } catch (e) {
+          alert('File JSON non valido: ' + e.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function generateBackupCode() {
+      try {
+        const json = JSON.stringify(state);
+        const b64 = btoa(unescape(encodeURIComponent(json)));
+        const ta = document.getElementById('backup-code-textarea');
+        ta.value = b64;
+        ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(b64).then(() => showToast('Codice copiato negli appunti!')).catch(() => showToast('Codice generato — copialo dalla casella.'));
+        } else {
+          showToast('Codice generato — copialo dalla casella.');
+        }
+      } catch (e) {
+        showToast('Errore generazione codice');
+      }
+    }
+
+    function restoreBackupCode() {
+      const raw = document.getElementById('backup-code-textarea').value.trim();
+      if (!raw) { showToast('Incolla prima un codice di backup.'); return; }
+      try {
+        const json = decodeURIComponent(escape(atob(raw)));
+        const parsed = JSON.parse(json);
+        state = mergeWithDefaults(parsed);
+        saveState();
+        applyTheme();
+        renderAll();
+        showToast('✓ Progressi ripristinati dal codice!');
+        closeSyncModal();
+      } catch (e) {
+        alert('Codice non valido o corrotto.');
+      }
+    }
+
+    function confirmHardReset() {
+      if (!confirm('Sicuro di voler azzerare TUTTE le spunte, le note e le ore studiate?')) return;
+      state = getDefaultState();
+      saveState();
+      applyTheme();
+      renderAll();
+      showToast('Dati riportati allo stato iniziale.');
+      closeSyncModal();
+    }
+
+    // =========================================================================
+    // HELPERS: RICH TEXT & KATEX
+    // =========================================================================
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatRich(s) {
+      // Safe inline bold **...**, italic *...*, code `...`, preserving $...$ LaTeX
+      let out = escHtml(s);
+      out = out.replace(/`([^`]+)`/g, '<code class="font-mono text-[0.9em] bg-slate-100 dark:bg-slate-800 px-1 rounded">$1</code>');
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return out;
+    }
+
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // THEME, TABS & MODALS
+    // =========================================================================
+    function applyTheme() {
+      const dark = state.settings.theme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = 'nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ' +
+          (active
+            ? 'bg-polimi-800 text-white dark:bg-polimi-600 shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
+      });
+      if (tab === 'timer') renderTimerSection();
+      renderMath(document.getElementById('tab-' + tab));
+    }
+
+    function openSyncModal(subtab = null) {
+      document.getElementById('sync-modal').classList.remove('hidden');
+      document.getElementById('gist-token-input').value = gistCfg.token || '';
+      document.getElementById('gist-id-input').value = gistCfg.gistId || '';
+      document.getElementById('gist-autosync-toggle').checked = Boolean(gistCfg.autoSync);
+      document.getElementById('last-export-label').textContent = state.lastExportAt ? fmtDateTime(state.lastExportAt) : 'mai';
+      updateGistShareBox();
+      if (!subtab) subtab = inIframe || !storageAvailable ? 'github' : 'gist';
+      switchModalTab(subtab);
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+
+    function switchModalTab(tab) {
+      document.querySelectorAll('.mtab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('mtab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.mtab-btn').forEach(b => {
+        const active = b.dataset.mtab === tab;
+        b.className = 'mtab-btn py-2.5 border-b-2 transition ' +
+          (active
+            ? 'border-polimi-700 text-polimi-800 dark:text-polimi-300 dark:border-polimi-400'
+            : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200');
+      });
+    }
+
+    // =========================================================================
+    // CATCHUP BANNER
+    // =========================================================================
+    function renderCatchupBanner() {
+      const b = document.getElementById('catchup-banner');
+      const d24Done = ['d24-p1','d24-t1','d24-t2'].every(id => state.tasks[id]);
+      if (state.catchupDismissed || d24Done) b.classList.add('hidden');
+      else b.classList.remove('hidden');
+    }
+
+    function markCatchupDone() {
+      ['d24-p1','d24-t1','d24-t2','d26-p1','d26-p2','d26-t1','d26-t2'].forEach(id => { state.tasks[id] = true; });
+      state.proofStatuses['p20'] = 'rewritten';
+      state.proofStatuses['p22b'] = 'rewritten';
+      state.proofStatuses['p23'] = 'rewritten';
+      state.proofStatuses['p24'] = 'rewritten';
+      state.catchupDismissed = true;
+      saveState();
+      renderAll();
+      showToast('✓ 24/12, 26/12 e dimo 20, 22b, 23, 24 aggiornate!');
+    }
+
+    function dismissCatchupBanner() {
+      state.catchupDismissed = true;
+      saveState();
+      renderCatchupBanner();
+    }
+
+    // =========================================================================
+    // KPI COMPUTATIONS
+    // =========================================================================
+    function getAllTasksCount() {
+      let total = 0, done = 0;
+      DAYS.forEach(d => d.tasks.forEach(t => { total++; if (state.tasks[t.id]) done++; }));
+      return { total, done };
+    }
+
+    function getDayProgress(day) {
+      if (!day.tasks.length) return { total: 0, done: 0, pct: 0 };
+      let done = 0;
+      day.tasks.forEach(t => { if (state.tasks[t.id]) done++; });
+      return { total: day.tasks.length, done, pct: Math.round((done / day.tasks.length) * 100) };
+    }
+
+    function renderKPIs() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const exam = new Date(2027, 0, 13, 0, 0, 0, 0);
+      const diffDays = Math.ceil((exam - today) / (1000 * 60 * 60 * 24));
+      document.getElementById('kpi-countdown').textContent = diffDays > 0 ? `${diffDays} gg` : (diffDays === 0 ? 'OGGI!' : 'Fatto');
+
+      const { total, done } = getAllTasksCount();
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('kpi-tasks').textContent = `${pct}% (${done}/${total})`;
+
+      const memCount = PROOFS.filter(p => state.proofStatuses[p.id] === 'memorized').length;
+      const rewCount = PROOFS.filter(p => state.proofStatuses[p.id] === 'rewritten' || state.proofStatuses[p.id] === 'memorized').length;
+      document.getElementById('kpi-proofs').textContent = `${memCount} mem · ${rewCount}/${PROOFS.length}`;
+
+      const totalMin = Object.values(state.studyMinutes).reduce((a, b) => a + (Number(b) || 0), 0);
+      document.getElementById('kpi-hours').textContent = `${(totalMin / 60).toFixed(1)} h`;
+    }
+
+    // =========================================================================
+    // TAB 1: PROGRAMMA GIORNO PER GIORNO
+    // =========================================================================
+    function setPhaseFilter(ph) {
+      currentPhase = ph;
+      renderProgramma();
+    }
+
+    function selectDay(id) {
+      selectedDayId = id;
+      renderProgramma();
+      if (currentTab !== 'programma') switchTab('programma');
+    }
+
+    function jumpToToday() {
+      currentPhase = 'all';
+      selectedDayId = getInitialSelectedDay();
+      renderProgramma();
+      const activePill = document.querySelector(`[data-day-pill="${selectedDayId}"]`);
+      if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function toggleTask(taskId) {
+      state.tasks[taskId] = !state.tasks[taskId];
+      if (!state.tasks[taskId]) delete state.tasks[taskId];
+      saveState();
+      renderKPIs();
+      renderDayStrip();
+      renderSelectedDay();
+      renderCalendar();
+      renderCatchupBanner();
+    }
+
+    function updateDayNote(dayId, val) {
+      state.dayNotes[dayId] = val;
+      saveState();
+    }
+
+    function startTimerForDay(presetKey) {
+      selectTimerPreset(presetKey || 'full');
+      switchTab('timer');
+    }
+
+    function renderDayStrip() {
+      const strip = document.getElementById('day-strip');
+      const todayIso = getTodayIso();
+      const filtered = DAYS.filter(d => currentPhase === 'all' || String(d.phase) === String(currentPhase));
+      strip.innerHTML = filtered.map(d => {
+        const isSelected = d.id === selectedDayId;
+        const isToday = d.id === todayIso;
+        const prog = getDayProgress(d);
+        let ringCls = 'bg-slate-200 dark:bg-slate-700';
+        if (d.type === 'exam') ringCls = 'bg-rose-600';
+        else if (d.type === 'rest') ringCls = 'bg-slate-300 dark:bg-slate-700';
+        else if (prog.pct === 100) ringCls = 'bg-emerald-500';
+        else if (prog.pct > 0) ringCls = 'bg-amber-400';
+
+        const baseCls = isSelected
+          ? 'bg-polimi-800 text-white border-polimi-800 dark:bg-polimi-600 dark:border-polimi-500 shadow-md'
+          : d.type === 'exam'
+            ? 'bg-rose-50 text-rose-900 border-rose-300 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-800'
+            : d.type === 'rest'
+              ? 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-900 dark:text-slate-500 dark:border-slate-800'
+              : 'bg-white text-slate-800 border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800 hover:border-polimi-400';
+
+        return `
+          <button data-day-pill="${d.id}" onclick="selectDay('${d.id}')"
+            class="shrink-0 w-[72px] rounded-xl border p-2 text-center transition relative ${baseCls}">
+            ${isToday ? '<span class="absolute -top-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0 rounded-full text-[9px] font-bold bg-amber-400 text-slate-950 shadow-sm">OGGI</span>' : ''}
+            <div class="text-[10px] uppercase opacity-75 font-medium">${d.weekday}</div>
+            <div class="font-mono font-bold text-xs mt-0.5">${d.shortDate}</div>
+            <div class="mt-1.5 h-1.5 rounded-full overflow-hidden ${isSelected ? 'bg-white/25' : 'bg-slate-200 dark:bg-slate-800'}">
+              <div class="h-full ${isSelected ? 'bg-white' : ringCls}" style="width:${d.type==='rest'||d.type==='exam'?100:prog.pct}%"></div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderSelectedDay() {
+      const container = document.getElementById('day-detail-container');
+      const d = DAYS.find(x => x.id === selectedDayId) || DAYS[0];
+      const todayIso = getTodayIso();
+      const isToday = d.id === todayIso;
+
+      if (d.type === 'rest') {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-sm">
+            <div class="text-4xl mb-2">🎄</div>
+            <h2 class="text-xl font-extrabold">${d.label} — ${d.title}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">Giornata di riposo programmata. Ricarica le energie per non arrivare scarico al blocco di gennaio!</p>
+          </div>`;
+        return;
+      }
+
+      if (d.type === 'exam') {
+        container.innerHTML = `
+          <div class="bg-gradient-to-br from-polimi-900 to-polimi-700 text-white rounded-2xl p-8 text-center shadow-lg">
+            <div class="text-4xl mb-2">🎯</div>
+            <h2 class="text-2xl font-extrabold">${d.label} — ${d.title}</h2>
+            <p class="text-sm text-polimi-100 mt-2 max-w-lg mx-auto">Leggi bene ogni traccia, controlla le soglie minime separate (quiz / esercizi / teoria), verifica i segni e lascia 10 minuti finali per rileggere ipotesi e fattoriali. In bocca al lupo!</p>
+          </div>`;
+        return;
+      }
+
+      const prog = getDayProgress(d);
+      const studiedMin = Number(state.studyMinutes[d.id] || 0);
+      const praticaTasks = d.tasks.filter(t => t.cat === 'pratica');
+      const teoriaTasks = d.tasks.filter(t => t.cat === 'teoria');
+
+      const totalTl = (d.timeline || []).reduce((a, b) => a + b.min, 0) || 1;
+      const timelineHtml = (d.timeline || []).map(seg => {
+        const w = (seg.min / totalTl) * 100;
+        const c = seg.cat === 'p' ? 'bg-polimi-600 text-white' : seg.cat === 't' ? 'bg-purple-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        return `<div style="width:${w}%" title="${seg.label}: ${seg.min} min" class="h-7 ${c} flex items-center justify-center text-[10px] font-semibold px-1 truncate">${seg.min >= 20 ? `${seg.min}m ${seg.label.split(' ')[0]}` : `${seg.min}m`}</div>`;
+      }).join('');
+
+      const renderTaskRows = (arr) => arr.map(t => {
+        const checked = Boolean(state.tasks[t.id]);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${checked
+            ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900'
+            : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-polimi-400'}">
+            <input type="checkbox" class="task-check mt-0.5 w-4 h-4 rounded shrink-0" ${checked ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through text-slate-500 dark:text-slate-400' : ''}">${formatRich(t.text)}</div>
+            </div>
+            <span class="shrink-0 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${t.min}m</span>
+          </label>`;
+      }).join('');
+
+      const idx = DAYS.findIndex(x => x.id === d.id);
+      const prevDay = idx > 0 ? DAYS[idx - 1] : null;
+      const nextDay = idx < DAYS.length - 1 ? DAYS[idx + 1] : null;
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+          <!-- Day Header -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-polimi-100 text-polimi-800 dark:bg-polimi-900/60 dark:text-polimi-200">Fase ${d.phase}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${d.loadText}</span>
+                ${isToday ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950">OGGI</span>' : ''}
+                ${prog.pct === 100 ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">Completato ✓</span>' : ''}
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold">${d.label} — ${d.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${formatRich(d.focus || '')}</p>
+            </div>
+            <div class="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 shrink-0">
+              <button onclick="startTimerForDay('${d.preset}')" class="px-4 py-2 rounded-xl bg-polimi-800 hover:bg-polimi-700 text-white text-xs font-bold shadow-sm transition">
+                ⏱️ Apri Timer (${TIMER_PRESETS[d.preset].short})
+              </button>
+              <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                ${prog.done}/${prog.total} spunte · <strong>${studiedMin} min</strong> loggati
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress + Session Timeline -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span>Ripartizione seduta (${d.tableMinutes} min al tavolo)</span>
+              <span>Avanzamento: <strong class="text-emerald-600 dark:text-emerald-400 font-mono">${prog.pct}%</strong></span>
+            </div>
+            <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">${timelineHtml}</div>
+          </div>
+
+          <!-- Tasks: Pratica -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-polimi-800 dark:text-polimi-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-polimi-600"></span> Pratica ed Esercizi
+            </h3>
+            <div class="space-y-2">${renderTaskRows(praticaTasks)}</div>
+          </div>
+
+          <!-- Tasks: Teoria -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-600"></span> Teoria (Riscrittura → Ripasso a memoria)
+            </h3>
+            <div class="space-y-2">${renderTaskRows(teoriaTasks)}</div>
+          </div>
+
+          <!-- Day Notes -->
+          <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <label class="text-xs font-bold text-slate-700 dark:text-slate-200">📝 Note personali del giorno (salvate in automatico)</label>
+            <textarea rows="2" placeholder="Esercizi saltati, dubbi da chiedere, voto simulazione..."
+              oninput="updateDayNote('${d.id}', this.value)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-polimi-500">${escHtml(state.dayNotes[d.id] || '')}</textarea>
+          </div>
+
+          <!-- Prev / Next Day Navigation -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
+            ${prevDay ? `<button onclick="selectDay('${prevDay.id}')" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">← ${prevDay.label}</button>` : '<span></span>'}
+            ${nextDay ? `<button onclick="selectDay('${nextDay.id}')" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">${nextDay.label} →</button>` : '<span></span>'}
+          </div>
+        </div>`;
+      renderMath(container);
+    }
+
+    function renderProgramma() {
+      document.querySelectorAll('.phase-btn').forEach(b => {
+        const active = b.dataset.phase === String(currentPhase);
+        b.className = 'phase-btn px-2.5 py-1 rounded-full text-xs font-semibold transition ' +
+          (active ? 'bg-polimi-800 text-white dark:bg-polimi-600' : 'bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700');
+      });
+      renderDayStrip();
+      renderSelectedDay();
+    }
+
+    // =========================================================================
+    // TAB 2: CALENDARIO
+    // =========================================================================
+    function renderCalendar() {
+      const container = document.getElementById('calendar-grid-container');
+      const headers = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+      const dayMap = {};
+      DAYS.forEach(d => { dayMap[d.id] = d; });
+      const todayIso = getTodayIso();
+
+      // Build cells from Mon 2026-12-21 to Sun 2027-01-17 (4 full weeks)
+      const start = new Date(2026, 11, 21);
+      const cells = [];
+      for (let i = 0; i < 28; i++) {
+        const dt = new Date(start);
+        dt.setDate(start.getDate() + i);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        const dNum = dt.getDate();
+        const mLabel = dNum === 1 ? ' gen' : (dt.getDate() === 21 && dt.getMonth() === 11 ? ' dic' : '');
+        const entry = dayMap[iso];
+        const isToday = iso === todayIso;
+
+        if (!entry) {
+          cells.push(`<div class="min-h-[76px] rounded-xl border border-dashed border-slate-200/70 dark:border-slate-800 p-2 opacity-40 text-xs font-mono">${dNum}${mLabel}</div>`);
+          continue;
+        }
+        if (entry.type === 'rest') {
+          cells.push(`<div class="min-h-[76px] rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/40 p-2 text-slate-400">
+            <div class="font-mono text-xs font-semibold">${dNum}${mLabel}</div>
+            <div class="text-[10px] mt-1 font-medium">Riposo</div>
+          </div>`);
+          continue;
+        }
+        if (entry.type === 'exam') {
+          cells.push(`<button onclick="selectDay('${entry.id}')" class="min-h-[76px] text-left rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 p-2 hover:brightness-95 transition">
+            <div class="font-mono text-xs font-extrabold text-rose-700 dark:text-rose-300">${dNum}${mLabel} 🎯</div>
+            <div class="text-[10px] font-bold text-rose-800 dark:text-rose-200 mt-1 leading-tight">SECONDA PROVA</div>
+          </button>`);
+          continue;
+        }
+        const prog = getDayProgress(entry);
+        const barCol = prog.pct === 100 ? 'bg-emerald-500' : (prog.pct > 0 ? 'bg-amber-400' : 'bg-polimi-300 dark:bg-polimi-700');
+        const cardBorder = isToday
+          ? 'border-2 border-amber-400 bg-amber-50/40 dark:bg-amber-950/20'
+          : prog.pct === 100
+            ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20'
+            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+        cells.push(`<button onclick="selectDay('${entry.id}')" class="min-h-[82px] text-left rounded-xl border ${cardBorder} p-2 hover:border-polimi-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-xs font-bold">${dNum}${mLabel}</span>
+              ${isToday ? '<span class="text-[9px] font-bold px-1 rounded bg-amber-400 text-slate-950">OGGI</span>' : `<span class="text-[9px] font-mono text-slate-400">F${entry.phase}</span>`}
+            </div>
+            <div class="text-[10px] text-slate-600 dark:text-slate-300 mt-1 leading-tight line-clamp-2">${escHtml(entry.title)}</div>
+          </div>
+          <div class="mt-2">
+            <div class="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full ${barCol}" style="width:${prog.pct}%"></div></div>
+            <div class="text-[9px] font-mono text-slate-500 mt-0.5 flex justify-between"><span>${prog.done}/${prog.total}</span><span>${prog.pct}%</span></div>
+          </div>
+        </button>`);
+      }
+
+      container.innerHTML = `
+        <div class="min-w-[600px]">
+          <div class="grid grid-cols-7 gap-2 mb-2 text-center text-[11px] font-bold uppercase text-slate-400">${headers.map(h => `<div>${h}</div>`).join('')}</div>
+          <div class="grid grid-cols-7 gap-2">${cells.join('')}</div>
+        </div>`;
+
+      const studyDays = DAYS.filter(d => d.tasks.length > 0);
+      const doneDays = studyDays.filter(d => getDayProgress(d).pct === 100).length;
+      document.getElementById('cal-done-days').textContent = `${doneDays} / ${studyDays.length}`;
+      const totEff = studyDays.reduce((a, d) => a + d.effectiveMinutes, 0);
+      const totTab = studyDays.reduce((a, d) => a + d.tableMinutes, 0);
+      const fmtHm = (m) => `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
+      document.getElementById('cal-budget-eff').innerHTML = `${fmtHm(totEff)} <span class="text-xs font-normal text-slate-500">netti</span>`;
+      document.getElementById('cal-budget-table').textContent = `${fmtHm(totTab)} al tavolo (pause incluse)`;
+    }
+
+    // =========================================================================
+    // TAB 3: DIMOSTRAZIONI & TEORIA
+    // =========================================================================
+    function setProofFilter(f) {
+      currentProofFilter = f;
+      renderProofs();
+    }
+
+    function cycleProofStatus(id) {
+      const cur = state.proofStatuses[id] || 'to_rewrite';
+      const next = STATUS_ORDER[(STATUS_ORDER.indexOf(cur) + 1) % STATUS_ORDER.length];
+      state.proofStatuses[id] = next;
+      saveState();
+      renderKPIs();
+      renderProofs();
+    }
+
+    function setProofStatus(id, st) {
+      state.proofStatuses[id] = st;
+      saveState();
+      renderKPIs();
+      renderProofs();
+    }
+
+    function updateProofNote(id, val) {
+      state.proofNotes[id] = val;
+      saveState();
+    }
+
+    function renderProofs() {
+      const counts = { to_rewrite: 0, check: 0, rewritten: 0, memorized: 0 };
+      PROOFS.forEach(p => { counts[state.proofStatuses[p.id] || 'to_rewrite']++; });
+
+      document.getElementById('proofs-summary-badges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-200">${counts.to_rewrite} da riscr.</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">${counts.check} verifica</span>
+        <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-200">${counts.rewritten} riscritte</span>
+        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">${counts.memorized} a memoria</span>`;
+
+      const tot = PROOFS.length;
+      document.getElementById('proofs-progress-bar').innerHTML = `
+        <div class="bg-emerald-500 h-full transition-all" style="width:${(counts.memorized/tot)*100}%"></div>
+        <div class="bg-blue-500 h-full transition-all" style="width:${(counts.rewritten/tot)*100}%"></div>
+        <div class="bg-amber-400 h-full transition-all" style="width:${(counts.check/tot)*100}%"></div>
+        <div class="bg-purple-500 h-full transition-all" style="width:${(counts.to_rewrite/tot)*100}%"></div>`;
+
+      document.querySelectorAll('.pf-btn').forEach(b => {
+        const active = b.dataset.pf === currentProofFilter;
+        b.className = 'pf-btn px-2.5 py-1 rounded-full text-xs font-semibold transition ' +
+          (active ? 'bg-polimi-800 text-white dark:bg-polimi-600' : 'bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300');
+      });
+
+      const list = PROOFS.filter(p => {
+        const st = state.proofStatuses[p.id] || 'to_rewrite';
+        if (currentProofFilter === 'all') return true;
+        if (currentProofFilter === 'priority') return p.priority;
+        return st === currentProofFilter;
+      });
+
+      const el = document.getElementById('proofs-list');
+      el.innerHTML = list.map(p => {
+        const st = state.proofStatuses[p.id] || 'to_rewrite';
+        const meta = STATUS_META[st];
+        const note = state.proofNotes[p.id] || '';
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="shrink-0 font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${p.code}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold flex flex-wrap items-center gap-1.5">
+                    ${p.priority ? '<span title="Alta priorità d\'esame">⭐</span>' : ''}
+                    <span>${formatRich(p.title)}</span>
+                    ${p.freq ? `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">${escHtml(p.freq)}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${formatRich(p.hint)}</p>
+                </div>
+              </div>
+              <button onclick="cycleProofStatus('${p.id}')" title="Clicca per avanzare stato"
+                class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full border text-xs font-semibold transition hover:brightness-95 ${meta.badge}">
+                ${meta.label} ↻
+              </button>
+            </div>
+            <div class="mt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="flex gap-1">
+                ${STATUS_ORDER.map(s => `<button onclick="setProofStatus('${p.id}','${s}')" class="px-2 py-0.5 rounded text-[10px] font-semibold border transition ${st===s ? STATUS_META[s].badge : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}">${STATUS_META[s].label.split(' ')[0]}</button>`).join('')}
+              </div>
+              <input type="text" value="${escHtml(note)}" placeholder="Nota personale (es. passaggio de l'Hôpital da ripassare)..."
+                oninput="updateProofNote('${p.id}', this.value)"
+                class="flex-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs" />
+            </div>
+          </div>`;
+      }).join('') || '<div class="text-center text-sm text-slate-500 py-6">Nessuna dimostrazione con questo filtro.</div>';
+      renderMath(el);
+    }
+
+    // =========================================================================
+    // TAB 4: TIMER SEDUTA TIPO
+    // =========================================================================
+    let timerPresetKey = 'full';
+    let timerBlockIdx = 0;
+    let timerRemainingSec = TIMER_PRESETS.full.blocks[0].min * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+    const BASE_TITLE = 'Analisi I PoliMi — Piano Seconda Prova (13 Gen 2027)';
+
+    function playChime() {
+      if (!state.settings.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function requestNotifPermission() {
+      if (!('Notification' in window)) { showToast('Notifiche non supportate su questo browser.'); return; }
+      Notification.requestPermission().then(p => showToast(p === 'granted' ? 'Notifiche attivate!' : 'Notifiche bloccate.'));
+    }
+
+    function notifyBlockDone(label) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification('Analisi I — Blocco completato!', { body: `Terminato: ${label}` }); } catch (e) {}
+      }
+    }
+
+    function selectTimerPreset(key) {
+      stopTimer();
+      timerPresetKey = key;
+      timerBlockIdx = 0;
+      timerRemainingSec = TIMER_PRESETS[key].blocks[0].min * 60;
+      renderTimerSection();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) stopTimer();
+      else startTimer();
+    }
+
+    function startTimer() {
+      if (timerRunning) return;
+      timerRunning = true;
+      document.getElementById('timer-start-btn').textContent = '⏸ Pausa';
+      timerInterval = setInterval(() => {
+        timerRemainingSec--;
+        if (timerRemainingSec <= 0) {
+          const blk = TIMER_PRESETS[timerPresetKey].blocks[timerBlockIdx];
+          playChime();
+          notifyBlockDone(blk.label);
+          if (blk.cat !== 'b') {
+            const target = getTodayIso();
+            const logKey = DAYS.some(d => d.id === target) ? target : selectedDayId;
+            state.studyMinutes[logKey] = (Number(state.studyMinutes[logKey]) || 0) + blk.min;
+            saveState();
+            renderKPIs();
+            showToast(`✓ Registrati +${blk.min} min (${blk.label})`);
+          } else {
+            showToast('Pausa terminata — si riparte!');
+          }
+          nextTimerBlock(true);
+        }
+        updateTimerClock();
+      }, 1000);
+      updateTimerClock();
+    }
+
+    function stopTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const btn = document.getElementById('timer-start-btn');
+      if (btn) btn.textContent = '▶ Avvia';
+      document.title = BASE_TITLE;
+    }
+
+    function resetTimerBlock() {
+      stopTimer();
+      timerRemainingSec = TIMER_PRESETS[timerPresetKey].blocks[timerBlockIdx].min * 60;
+      updateTimerClock();
+    }
+
+    function nextTimerBlock(keepRunning = false) {
+      const blocks = TIMER_PRESETS[timerPresetKey].blocks;
+      if (timerBlockIdx < blocks.length - 1) {
+        timerBlockIdx++;
+        timerRemainingSec = blocks[timerBlockIdx].min * 60;
+        if (!keepRunning) stopTimer();
+      } else {
+        stopTimer();
+        timerBlockIdx = 0;
+        timerRemainingSec = blocks[0].min * 60;
+        showToast('🎉 Seduta completata!');
+      }
+      renderTimerSection();
+    }
+
+    function updateTimerClock() {
+      const m = Math.floor(Math.max(0, timerRemainingSec) / 60);
+      const s = Math.max(0, timerRemainingSec) % 60;
+      const disp = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      document.getElementById('timer-display').textContent = disp;
+      const blk = TIMER_PRESETS[timerPresetKey].blocks[timerBlockIdx];
+      const total = blk.min * 60;
+      const circ = 615.75;
+      const offset = circ * (1 - (timerRemainingSec / total));
+      const ring = document.getElementById('timer-ring');
+      ring.style.strokeDashoffset = String(Math.max(0, Math.min(circ, offset)));
+      ring.className = (blk.cat === 'b' ? 'text-emerald-500' : blk.cat === 't' ? 'text-purple-600 dark:text-purple-400' : 'text-polimi-700 dark:text-polimi-400') + ' transition-all duration-300';
+      if (timerRunning) document.title = `[${disp}] ${blk.label} — Analisi I`;
+    }
+
+    function addManualMinutes() {
+      const val = parseInt(document.getElementById('manual-minutes-input').value, 10);
+      if (!val || val < 1 || val > 600) return;
+      const d = DAYS.find(x => x.id === selectedDayId);
+      const logKey = (d && d.type !== 'rest' && d.type !== 'exam') ? selectedDayId : getInitialSelectedDay();
+      state.studyMinutes[logKey] = (Number(state.studyMinutes[logKey]) || 0) + val;
+      saveState();
+      renderKPIs();
+      renderTimerSection();
+      renderSelectedDay();
+      showToast(`+${val} min aggiunti al ${logKey.slice(8)}/${logKey.slice(5,7)}!`);
+    }
+
+    function renderTimerSection() {
+      document.getElementById('timer-sound-toggle').checked = Boolean(state.settings.soundEnabled);
+      document.getElementById('timer-presets').innerHTML = Object.entries(TIMER_PRESETS).map(([k, p]) => `
+        <button onclick="selectTimerPreset('${k}')" class="px-3 py-1 rounded-full text-xs font-semibold transition ${k===timerPresetKey ? 'bg-polimi-800 text-white dark:bg-polimi-600' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${p.short}</button>`).join('');
+
+      const preset = TIMER_PRESETS[timerPresetKey];
+      const blk = preset.blocks[timerBlockIdx];
+      document.getElementById('timer-phase-badge').textContent = blk.label;
+      document.getElementById('timer-phase-badge').className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ' +
+        (blk.cat === 'b' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+        : blk.cat === 't' ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-200'
+        : 'bg-polimi-100 text-polimi-800 dark:bg-polimi-900/50 dark:text-polimi-200');
+      document.getElementById('timer-sublabel').textContent = preset.name;
+
+      document.getElementById('timer-blocks-list').innerHTML = preset.blocks.map((b, i) => `
+        <button onclick="stopTimer();timerBlockIdx=${i};timerRemainingSec=${b.min}*60;renderTimerSection();"
+          class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs border transition ${i===timerBlockIdx ? 'border-polimi-500 bg-polimi-50 dark:bg-polimi-950/40 font-bold' : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+          <span>${b.label}</span>
+          <span class="font-mono">${b.min}m</span>
+        </button>`).join('');
+
+      const logDay = DAYS.find(x => x.id === selectedDayId);
+      document.getElementById('log-target-day').textContent = logDay ? logDay.shortDate : '27/12';
+      const loggedEntries = Object.entries(state.studyMinutes).filter(([,v]) => v > 0).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 5);
+      document.getElementById('study-log-summary').innerHTML = loggedEntries.length
+        ? `<div class="font-semibold text-[11px] uppercase text-slate-400">Ultime sessioni:</div>` +
+          loggedEntries.map(([k, v]) => `<div class="flex justify-between font-mono text-[11px]"><span>${k.slice(8)}/${k.slice(5,7)}</span><span>${v} min</span></div>`).join('')
+        : '<div class="text-[11px] text-slate-400">Ancora nessuna sessione registrata.</div>';
+
+      updateTimerClock();
+    }
+
+    // =========================================================================
+    // TAB 5: ESAMI & ANTI-ERRORI
+    // =========================================================================
+    function toggleExamItem(itemId) {
+      state.examItems[itemId] = !state.examItems[itemId];
+      if (!state.examItems[itemId]) delete state.examItems[itemId];
+      saveState();
+      renderExams();
+    }
+
+    function addCustomError() {
+      const inp = document.getElementById('new-error-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.errors.unshift({ id: 'err-' + Date.now(), text: txt, done: false });
+      inp.value = '';
+      saveState();
+      renderErrors();
+      showToast('Errore aggiunto alla lista!');
+    }
+
+    function toggleError(id) {
+      const e = state.errors.find(x => x.id === id);
+      if (e) { e.done = !e.done; saveState(); renderErrors(); }
+    }
+
+    function deleteError(id) {
+      state.errors = state.errors.filter(x => x.id !== id);
+      saveState();
+      renderErrors();
+    }
+
+    function renderExams() {
+      const grid = document.getElementById('exams-grid');
+      grid.innerHTML = EXAMS.map(ex => {
+        const done = ex.items.filter(i => state.examItems[i.id]).length;
+        const pct = Math.round((done / ex.items.length) * 100);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold">${ex.title}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${formatRich(ex.note)}</p>
+              </div>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-full ${pct===100?'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300':'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${done}/${ex.items.length}</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div></div>
+            <div class="space-y-1.5">
+              ${ex.items.map(it => {
+                const c = Boolean(state.examItems[it.id]);
+                return `<label class="flex items-start gap-2 text-xs cursor-pointer py-0.5">
+                  <input type="checkbox" class="task-check mt-0.5 shrink-0" ${c?'checked':''} onchange="toggleExamItem('${it.id}')" />
+                  <span class="${c?'line-through text-slate-400':''}">${formatRich(it.text)}</span>
+                </label>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      renderMath(grid);
+    }
+
+    function renderErrors() {
+      const el = document.getElementById('errors-list');
+      el.innerHTML = state.errors.map(er => `
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl border ${er.done ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50'}">
+          <input type="checkbox" class="task-check mt-0.5 shrink-0" ${er.done?'checked':''} onchange="toggleError('${er.id}')" />
+          <div class="flex-1 text-xs sm:text-sm ${er.done?'line-through text-slate-400':''}">${formatRich(er.text)}</div>
+          <button onclick="deleteError('${er.id}')" title="Elimina" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
+        </div>`).join('');
+      renderMath(el);
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderCatchupBanner();
+      renderProgramma();
+      renderCalendar();
+      renderProofs();
+      renderTimerSection();
+      renderExams();
+      renderErrors();
+      updateSyncStatusBadge();
+      renderMath(document.getElementById('tab-esami'));
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      detectEnvironment();
+      state = loadState();
+      gistCfg = loadGistConfig();
+      selectedDayId = getInitialSelectedDay();
+      applyTheme();
+      updateStorageWarningUI();
+      switchTab('programma');
+      renderAll();
+
+      // Re-run KaTeX once defer script finishes loading
+      let retries = 0;
+      const katexPoll = setInterval(() => {
+        retries++;
+        if (typeof window.renderMathInElement === 'function') {
+          renderMath(document.body);
+          clearInterval(katexPoll);
+        } else if (retries > 40) {
+          clearInterval(katexPoll);
+        }
+      }, 150);
+
+      // Optional auto-pull from GitHub Gist if configured
+      if (gistCfg.token && gistCfg.gistId && gistCfg.autoSync) {
+        pullFromGist(true);
+      }
+    });
+  </script>
+</body>
+</html>
